@@ -12,19 +12,28 @@ imagem existir no ar; o tamanho real no servidor se confere pela listagem de arq
 """
 import json
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-def baixar(url: str) -> bytes | None:
+def baixar(url: str, tentativas: int = 3) -> bytes | None:
+    """Baixa o arquivo; uma falha de rede passageira não pode virar "não existe no ar"."""
     pedido = urllib.request.Request(url, headers={'User-Agent': 'cruzvermelha-filiais/conferir'})
-    try:
-        with urllib.request.urlopen(pedido, timeout=30) as r:
-            return r.read()
-    except Exception:
-        return None
+    for tentativa in range(tentativas):
+        try:
+            with urllib.request.urlopen(pedido, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+        except Exception:
+            pass
+        time.sleep(1 + tentativa)
+    return None
 
 
 def main() -> int:
