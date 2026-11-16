@@ -20,3 +20,16 @@
   .politica .ficha dl { grid-template-columns: 1fr; gap: 2px; }
   .politica .ficha dd { margin-bottom: 8px; }
 }
+
+/* Correções gerais que ainda não foram para o site.css (entram nele na próxima publicação de Petrópolis). */
+.secao-escura .eyebrow { color: #fff; }
+.hero::after { background: linear-gradient(0deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .65) 55%, rgba(0, 0, 0, .45) 100%); }
+.faixa-foto::after { background: linear-gradient(0deg, rgba(0, 0, 0, .82), rgba(0, 0, 0, .55)); }
+.menu-botao { align-items: center; justify-content: center; }
+.cartao { overflow-wrap: anywhere; }
+.cartao h2 { font-size: 1.2rem; font-weight: 700; margin: .6rem 0 .5rem; }
+.caixa .botao-branco { border-color: var(--vermelho); }
+.rodape li { margin-bottom: 0; break-inside: avoid; }
+.rodape li a { display: inline-block; padding: 8px 0; }
+.rodape-fim a { display: inline-block; padding: 6px 4px; }
+.politica .tabela:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }

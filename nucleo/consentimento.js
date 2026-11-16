@@ -23,11 +23,11 @@
 
   var T = {
     titulo: 'Sua privacidade',
-    texto: 'Usamos um cookie necessário para guardar a sua escolha. Com a sua permissão, usamos também cookies de estatística (Google Analytics), para saber quais partes do site são lidas, e de marketing (Pixel da Meta), para medir as nossas campanhas no Facebook e no Instagram. Você escolhe, e pode mudar quando quiser em “Preferências de cookies”, no rodapé.',
+    texto: 'Usamos um cookie necessário para guardar a sua escolha. Com a sua permissão, usamos também cookies de estatística (Google Analytics) e de marketing (Pixel da Meta). Detalhes na',
     politica: 'Política de Privacidade',
     rejeitar: 'Rejeitar', personalizar: 'Personalizar', aceitar: 'Aceitar todos',
     painel: 'Preferências de cookies',
-    intro: 'Escolha quais cookies podemos usar. O necessário fica sempre ligado, porque é ele que guarda a sua escolha.',
+    intro: 'Escolha quais cookies podemos usar. O necessário fica sempre ligado, porque é ele que guarda a sua escolha. Você pode mudar quando quiser em “Preferências de cookies”, no rodapé.',
     categorias: {
       necessarios: ['Necessários', 'Guardam a sua escolha sobre cookies, para o aviso não aparecer de novo a cada página.'],
       estatistica: ['Estatística', 'Google Analytics: conta as visitas e mostra quais partes do site são lidas, sem identificar você pelo nome.'],
@@ -71,6 +71,8 @@
         });
       }
     });
+    // O Pixel também guarda a origem da visita no armazenamento local.
+    if (!marketing) { try { localStorage.removeItem('lastExternalReferrer'); localStorage.removeItem('lastExternalReferrerTime'); } catch (e) { /* segue */ } }
   }
 
   function escolher(c) {
@@ -84,7 +86,8 @@
     '.cvrj-ck,.cvrj-ck-painel{font-family:inherit;color:#111;box-sizing:border-box}' +
     '.cvrj-ck *,.cvrj-ck-painel *{box-sizing:border-box;cursor:auto}' +
     '.cvrj-ck button,.cvrj-ck a,.cvrj-ck-painel button,.cvrj-ck-painel a,.cvrj-ck-painel label{cursor:pointer}' +
-    '.cvrj-ck{position:fixed;z-index:2147483000;left:16px;bottom:16px;max-width:520px;width:calc(100% - 32px);background:#fff;border:1px solid #dcdfe4;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:20px}' +
+    '.cvrj-ck{position:fixed;z-index:2147483000;right:16px;bottom:16px;max-width:520px;width:calc(100% - 32px);max-height:60vh;display:flex;flex-direction:column;background:#fff;border:1px solid #dcdfe4;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:16px 18px}' +
+    '.cvrj-ck>p{overflow:auto;min-height:0}' +
     '.cvrj-ck h2,.cvrj-ck-painel h2{margin:0 0 8px;font-size:1.05rem;line-height:1.3;font-weight:800;color:#111}' +
     '.cvrj-ck p,.cvrj-ck-painel p{margin:0 0 12px;font-size:.92rem;line-height:1.55;color:#333}' +
     '.cvrj-ck a,.cvrj-ck-painel a{color:#b00000;font-weight:700}' +
@@ -105,7 +108,8 @@
     '.cvrj-ck-cat input:checked+span.cvrj-ck-chave:after{transform:translateX(18px)}' +
     '.cvrj-ck-cat input:disabled+span.cvrj-ck-chave{opacity:.55}' +
     '.cvrj-ck-sempre{font-size:.78rem;font-weight:700;color:#555;margin-left:auto;margin-right:8px}' +
-    '@media (max-width:560px){.cvrj-ck{left:8px;right:8px;bottom:8px;width:auto;padding:16px}.cvrj-ck-botoes{grid-template-columns:1fr}.cvrj-ck-painel{padding:20px 16px}}' +
+    '@media (max-width:560px){.cvrj-ck{left:8px;right:8px;bottom:8px;width:auto;padding:14px}.cvrj-ck>.cvrj-ck-botoes{gap:6px}.cvrj-ck>.cvrj-ck-botoes button{font-size:.82rem;padding:8px 4px}.cvrj-ck-painel{padding:20px 16px}.cvrj-ck-painel .cvrj-ck-botoes{grid-template-columns:1fr}}' +
+    '@media (max-width:339px){.cvrj-ck>.cvrj-ck-botoes{grid-template-columns:1fr}}' +
     '@media print{.cvrj-ck,.cvrj-ck-fundo{display:none!important}}';
 
   function el(tag, attrs, filhos) {
@@ -131,11 +135,24 @@
     document.head.appendChild(s);
   }
 
-  var aviso = null, fundo = null, voltarFoco = null;
+  var aviso = null, fundo = null, voltarFoco = null, botaoPersonalizar = null, rolagemAntes = '';
+
+  function tirarAviso() {
+    if (!aviso) return;
+    aviso.remove(); aviso = null;
+    document.body.style.paddingBottom = '';
+  }
+
+  function tirarFundo() {
+    if (!fundo) return;
+    fundo.remove(); fundo = null;
+    document.removeEventListener('keydown', teclado, true);
+    document.documentElement.style.overflow = rolagemAntes;
+  }
 
   function fecharTudo() {
-    if (aviso) { aviso.remove(); aviso = null; }
-    if (fundo) { fundo.remove(); fundo = null; document.removeEventListener('keydown', teclado, true); }
+    tirarAviso();
+    tirarFundo();
     if (voltarFoco && document.contains(voltarFoco)) { try { voltarFoco.focus(); } catch (e) { /* segue */ } }
     voltarFoco = null;
   }
@@ -148,11 +165,16 @@
       el('p', {}, [T.texto + ' ', el('a', { href: URL_POLITICA, texto: T.politica }), '.']),
       el('div', { class: 'cvrj-ck-botoes' }, [
         botao(T.rejeitar, function () { escolher({ estatistica: false, marketing: false }); }),
-        botao(T.personalizar, function () { abrirPainel(); }),
+        botaoPersonalizar = botao(T.personalizar, function () { abrirPainel(); }),
         botao(T.aceitar, function () { escolher({ estatistica: true, marketing: true }); })
       ])
     ]);
-    document.body.appendChild(aviso);
+    // Logo depois do “Pular para o conteúdo”: é o segundo Tab e o primeiro que o leitor de tela encontra.
+    var topo = document.querySelector('.topo');
+    if (topo && topo.parentNode === document.body) document.body.insertBefore(aviso, topo);
+    else document.body.appendChild(aviso);
+    // Folga no fim da página, para o aviso não cobrir o rodapé.
+    document.body.style.paddingBottom = (aviso.offsetHeight + 24) + 'px';
   }
 
   function categoria(chave, ligada, fixa) {
@@ -172,11 +194,10 @@
   // Fechar o painel sem escolher: o foco volta para onde estava, e quem ainda não escolheu volta a ver o aviso.
   function fecharPainel() {
     if (!fundo) return;
-    fundo.remove(); fundo = null;
-    document.removeEventListener('keydown', teclado, true);
+    tirarFundo();
     var foco = voltarFoco;
     voltarFoco = null;
-    if (!ler()) mostrarAviso();
+    if (!ler()) { mostrarAviso(); if (botaoPersonalizar) botaoPersonalizar.focus(); }
     else if (foco && document.contains(foco)) { try { foco.focus(); } catch (e) { /* segue */ } }
   }
 
@@ -197,9 +218,11 @@
 
   function abrirPainel() {
     estilos();
-    if (aviso) { aviso.remove(); aviso = null; }
+    tirarAviso();
     if (fundo) return;
     voltarFoco = document.activeElement;
+    rolagemAntes = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     var atual = ler() || { estatistica: false, marketing: false };
     var catEstatistica = categoria('estatistica', atual.estatistica);
     var catMarketing = categoria('marketing', atual.marketing);

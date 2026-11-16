@@ -1,7 +1,7 @@
 {
   "slug": "itaguai",
   "dominio": "cruzvermelhaitaguai.org",
-  "atualizado_em": "2026-10-28",
+  "atualizado_em": "2026-11-16",
   "filial": {
     "_fonte": "Comprovante de Inscrição e de Situação Cadastral no CNPJ, emitido pela Receita Federal em 23/06/2026",
     "nome": "Cruz Vermelha Brasileira – Filial do Município de Itaguaí",
@@ -16,7 +16,10 @@
     "telefones": [
       "(21) 2232-3319"
     ],
-    "whatsapp": "(21) 99992-2864"
+    "whatsapp": "(21) 99992-2864",
+    "natureza": "Associação privada sem fins lucrativos",
+    "descricao": "Filial do Município de Itaguaí da Cruz Vermelha Brasileira, associação privada sem fins lucrativos. Missão: prevenir e aliviar, com absoluta imparcialidade, os sofrimentos humanos.",
+    "area_atendida": "Itaguaí"
   },
   "logo": {
     "arquivo": "/assets/otim/logo-cvb-itaguai-520.webp",
@@ -54,33 +57,36 @@
       "caminho": "/",
       "arquivo": "inicio.html",
       "titulo": "Cruz Vermelha Brasileira – Itaguaí",
-      "descricao": "Filial do Município de Itaguaí da Cruz Vermelha Brasileira: voluntariado, doações, parcerias e contato."
+      "descricao": "Cruz Vermelha Brasileira em Itaguaí (RJ): associação sem fins lucrativos que atua para prevenir e aliviar o sofrimento humano. Seja voluntário ou doe.",
+      "complementos": true
     },
     {
       "caminho": "/quem-somos/",
       "arquivo": "quem-somos.html",
       "titulo": "Quem somos – Cruz Vermelha Itaguaí",
-      "descricao": "A filial de Itaguaí da Cruz Vermelha Brasileira: missão, o que fazemos e o Movimento Internacional.",
+      "descricao": "Quem é a Cruz Vermelha Brasileira em Itaguaí (RJ): associação privada sem fins lucrativos, a sua missão, o que faz e o Movimento Internacional de que é parte.",
       "foto_social": "gravura",
       "topo": {
         "foto": "gravura",
         "eyebrow": "Quem somos",
         "titulo": "A Cruz Vermelha em Itaguaí",
         "texto": "A filial do Município de Itaguaí da Cruz Vermelha Brasileira."
-      }
+      },
+      "complementos": true
     },
     {
       "caminho": "/voluntariado/",
       "arquivo": "voluntariado.html",
       "titulo": "Voluntariado – Cruz Vermelha Itaguaí",
-      "descricao": "Como ser voluntário da Cruz Vermelha Brasileira em Itaguaí.",
+      "descricao": "Como ser voluntário da Cruz Vermelha Brasileira em Itaguaí (RJ): o que diz a Lei do Voluntariado e como falar com a filial por WhatsApp, e-mail ou telefone.",
       "foto_social": "ilha",
       "topo": {
         "foto": "ilha",
         "eyebrow": "Voluntariado",
         "titulo": "Seja voluntário em Itaguaí",
         "texto": "Ajudar perto de casa, com orientação e com uma equipe."
-      }
+      },
+      "complementos": true
     },
     {
       "caminho": "/doe/",
@@ -93,7 +99,8 @@
         "eyebrow": "Doe",
         "titulo": "Sua doação fica em Itaguaí",
         "texto": "Cada contribuição ajuda a filial a manter o trabalho humanitário na cidade."
-      }
+      },
+      "complementos": true
     },
     {
       "caminho": "/principios-fundamentais/",
@@ -106,20 +113,22 @@
         "eyebrow": "O que nos guia",
         "titulo": "Os sete Princípios Fundamentais",
         "texto": "Proclamados em 1965, em Viena, valem para todo o Movimento Internacional da Cruz Vermelha e do Crescente Vermelho."
-      }
+      },
+      "complementos": true
     },
     {
       "caminho": "/contato/",
       "arquivo": "contato.html",
       "titulo": "Contato – Cruz Vermelha Itaguaí",
       "descricao": "Endereço, telefone, WhatsApp e e-mail da Cruz Vermelha Brasileira em Itaguaí.",
-      "foto_social": "biblioteca",
+      "foto_social": "centro50",
       "topo": {
         "foto": "biblioteca",
         "eyebrow": "Contato",
         "titulo": "Fale com a filial",
         "texto": "Nossa sede fica na Mazomba, em Itaguaí."
-      }
+      },
+      "complementos": true
     },
     {
       "caminho": "/privacidade/",
@@ -132,14 +141,17 @@
       "caminho": "/creditos/",
       "arquivo": "creditos.html",
       "titulo": "Créditos das fotos – Cruz Vermelha Itaguaí",
-      "descricao": "Autoria e licença das fotos de Itaguaí usadas no site."
+      "descricao": "Autoria e licença das fotos de Itaguaí usadas no site.",
+      "complementos": true
     },
     {
       "caminho": "/404.html",
       "arquivo": "404.html",
       "titulo": "Página não encontrada – Cruz Vermelha Itaguaí",
       "descricao": "Página não encontrada.",
-      "no_sitemap": false
+      "no_sitemap": false,
+      "complementos": true,
+      "noindex": true
     }
   ]
 }

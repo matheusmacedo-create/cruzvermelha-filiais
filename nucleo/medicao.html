@@ -8,7 +8,6 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
-    gtag('config', '__GA__');
   </script>
   <script>
   !function(f,b,e,v,n,t,s)
@@ -27,6 +26,7 @@
       var GTAG = 'https://www.googletagmanager.com/gtag/js?id=__GA__';
       var PIXEL = 'https://connect.facebook.net/en_US/fbevents.js';
       var baixados = {};
+      var configurado = false;
       function ler() {
         var m = document.cookie.match(/(?:^|;\s*)__PREFIXO___consentimento=([^;]+)/);
         if (!m) return null;
@@ -49,11 +49,27 @@
           ad_user_data: c.marketing ? 'granted' : 'denied',
           ad_personalization: c.marketing ? 'granted' : 'denied'
         });
+        if (c.estatistica && !configurado) { configurado = true; gtag('config', '__GA__'); }
         fbq('consent', c.marketing ? 'grant' : 'revoke');
         if (c.estatistica) baixar(GTAG);
         if (c.marketing) baixar(PIXEL);
       }
       window.__PREFIXO__Medicao = { ler: ler, aplicar: aplicar };
+      // Clique nos contatos da filial (WhatsApp, e-mail, telefone): só é registrado com a estatística aceita.
+      // Ficam de fora os números de emergência (tel:19x) e o e-mail do canal de privacidade.
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var c = ler();
+        if (!c || !c.estatistica) return;
+        var h = a.getAttribute('href'), nome = null;
+        if (h.indexOf('https://wa.me/') === 0) nome = 'contato_whatsapp';
+        else if (h.indexOf('mailto:') === 0 && h.indexOf('subject=Privacidade') < 0) nome = 'contato_email';
+        else if (h.indexOf('tel:+55') === 0) nome = 'contato_telefone';
+        if (!nome) return;
+        var p = location.pathname;
+        gtag('event', nome, { pagina: p, intencao: p.indexOf('/voluntariado') === 0 ? 'voluntariado' : p.indexOf('/doe') === 0 ? 'doacao' : 'contato' });
+      });
       aplicar();
     })();
   </script>

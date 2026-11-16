@@ -209,11 +209,12 @@ class Filial:
         if self.f.get("whatsapp"):
             numero = "55" + "".join(c for c in self.f["whatsapp"] if c.isdigit())
             whatsapp = f'\n      <p>{icone("conversa")} WhatsApp <a href="https://wa.me/{numero}" rel="noopener" target="_blank">{self.f["whatsapp"]}</a></p>'
+        natureza = f'<br>{esc(self.f["natureza"])}' if self.f.get("natureza") else ""
         return f"""<footer class="rodape">
   <div class="wrap rodape-grade">
     <div>
       <img class="rodape-logo" src="{logo['arquivo']}" width="{logo['largura']}" height="{logo['altura']}" alt="{esc(logo['alt'])}" loading="lazy">
-      <p>{esc(self.f['nome'])}<br>CNPJ {self.f['cnpj']}</p>
+      <p>{esc(self.f['nome'])}<br>CNPJ {self.f['cnpj']}{natureza}</p>
     </div>
     <div>
       <h2>Fale com a filial</h2>
@@ -234,7 +235,7 @@ class Filial:
 
     def organizacao(self) -> dict:
         cep = "".join(c for c in self.f["cep"] if c.isdigit())
-        return {
+        org = {
             "@context": "https://schema.org",
             "@type": "NGO",
             "@id": self.origem + "/#organizacao",
@@ -255,6 +256,11 @@ class Filial:
             },
             "parentOrganization": {"@type": "NGO", "name": "Cruz Vermelha Brasileira"},
         }
+        if self.f.get("descricao"):
+            org["description"] = self.f["descricao"]
+        if self.f.get("area_atendida"):
+            org["areaServed"] = {"@type": "City", "name": self.f["area_atendida"]}
+        return org
 
     def medicao_head(self) -> str:
         if not self.medicao:
@@ -286,6 +292,10 @@ class Filial:
         corpo = self.renderizar(miolo, f'paginas/{pg["arquivo"]}').rstrip("\n")
         if pg.get("topo"):
             corpo = self.topo_de_pagina(pg["topo"]) + corpo
+        if pg.get("noindex"):
+            canonico, og_url = '  <meta name="robots" content="noindex">\n', ""
+        else:
+            canonico, og_url = f'  <link rel="canonical" href="{url}">\n', f'  <meta property="og:url" content="{url}">\n'
         extra_css = f'\n  <link rel="stylesheet" href="/assets/complementos.css?v={versao(NUCLEO / "assets" / "complementos.css")}">' if pg.get("complementos") else ""
         doc = f"""<!doctype html>
 <html lang="pt-BR">
@@ -294,14 +304,12 @@ class Filial:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(pg['titulo'])}</title>
   <meta name="description" content="{esc(pg['descricao'])}">
-  <link rel="canonical" href="{url}">
-  <meta property="og:type" content="website">
+{canonico}  <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="{esc(self.f['curto'])}">
   <meta property="og:title" content="{esc(pg['titulo'])}">
   <meta property="og:description" content="{esc(pg['descricao'])}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{og}">
+{og_url}  <meta property="og:image" content="{og}">
   <meta name="theme-color" content="#cc0000">
   <link rel="icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">

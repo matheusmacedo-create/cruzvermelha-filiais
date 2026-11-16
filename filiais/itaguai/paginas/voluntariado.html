@@ -11,11 +11,14 @@
         <li><b>Participe das ações</b> de acordo com a sua disponibilidade.</li>
       </ol>
     </div>
-    <aside class="caixa">
+    <div class="caixa">
       <h2>Quero participar</h2>
-      <p>Envie um e-mail com nome, telefone, bairro, disponibilidade e o que gostaria de fazer.</p>
-      <a class="botao botao-vermelho" href="mailto:{{f email}}?subject=Quero%20ser%20volunt%C3%A1rio%20da%20Cruz%20Vermelha%20Itagua%C3%AD&amp;body=Nome completo:%0D%0ATelefone ou WhatsApp:%0D%0ABairro:%0D%0ADias e horários disponíveis:%0D%0AO que gostaria de fazer:%0D%0A">Enviar e-mail</a>
-      <p class="pequeno">Ou ligue: {{tels ponto}} · WhatsApp <a href="{{whatsapp_link}}" rel="noopener" target="_blank">{{f whatsapp}}</a></p>
-    </aside>
+      <p>Mande nome, telefone, bairro, disponibilidade e o que gostaria de fazer, pelo WhatsApp ou por e-mail.</p>
+      <div class="acoes">
+        <a class="botao botao-vermelho" href="{{whatsapp_link}}?text=Ol%C3%A1!%20Quero%20ser%20volunt%C3%A1rio%20da%20Cruz%20Vermelha%20Itagua%C3%AD." rel="noopener" target="_blank">Falar pelo WhatsApp</a>
+        <a class="botao botao-branco" href="mailto:{{f email}}?subject=Quero%20ser%20volunt%C3%A1rio%20da%20Cruz%20Vermelha%20Itagua%C3%AD&amp;body=Nome%20completo:%0D%0ATelefone%20ou%20WhatsApp:%0D%0ABairro:%0D%0ADias%20e%20hor%C3%A1rios%20dispon%C3%ADveis:%0D%0AO%20que%20gostaria%20de%20fazer:%0D%0A">Enviar e-mail</a>
+      </div>
+      <p class="pequeno">E-mail: <a href="mailto:{{f email}}">{{f email}}</a> · Telefone: {{tels ponto}}</p>
+    </div>
   </div>
 </section>
