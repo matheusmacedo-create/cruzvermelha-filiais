@@ -31,6 +31,12 @@ Marcações dentro de paginas/*.html:
   {{whatsapp_link}}       https://wa.me/55… do campo "whatsapp" da filial
   {{chips}} {{principios}} {{creditos}}   blocos prontos do núcleo
 
+Chaves opcionais de cada página no filial.json, além de caminho, arquivo, titulo e descricao:
+  "css": ["/assets/x.css"], "js": ["/assets/x.js"]   folhas e scripts só daquela página, tirados de
+                          filiais/<slug>/estaticos/ e versionados pelo conteúdo (?v=…)
+  "sem_pixel": true       a página não carrega o Pixel da Meta (páginas de saúde: a Meta trata o
+                          endereço visitado como dado de saúde)
+
 Marcação desconhecida, campo que falta ou foto que não existe derrubam a geração.
 """
 from __future__ import annotations
@@ -70,6 +76,8 @@ ICONES = {
     "mochila": '<rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 13h6"/>',
     "sms": '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/>',
     "conversa": '<path d="M4 19l1.6-4.2A7.5 7.5 0 1 1 9 18.4z"/>',
+    "cadeado": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "calendario": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 }
 
 PRINCIPIOS = [
@@ -262,10 +270,14 @@ class Filial:
             org["areaServed"] = {"@type": "City", "name": self.f["area_atendida"]}
         return org
 
-    def medicao_head(self) -> str:
+    def medicao_head(self, sem_pixel: bool = False) -> str:
         if not self.medicao:
             return ""
         bloco = (NUCLEO / "medicao.html").read_text(encoding="utf-8")
+        if sem_pixel:
+            bloco, n = re.subn(r"  <!-- PIXEL -->\n.*?  <!-- /PIXEL -->\n", "", bloco, flags=re.S)
+            if n != 1:
+                raise ErroDeGeracao("nucleo/medicao.html: marcas <!-- PIXEL --> não encontradas")
         bloco = (bloco.replace("__GA__", self.medicao["google_analytics"])
                  .replace("__PIXEL__", self.medicao["pixel_meta"])
                  .replace("__PREFIXO__", self.medicao["prefixo"]))
@@ -297,6 +309,8 @@ class Filial:
         else:
             canonico, og_url = f'  <link rel="canonical" href="{url}">\n', f'  <meta property="og:url" content="{url}">\n'
         extra_css = f'\n  <link rel="stylesheet" href="/assets/complementos.css?v={versao(NUCLEO / "assets" / "complementos.css")}">' if pg.get("complementos") else ""
+        extra_css += "".join(f'\n  <link rel="stylesheet" href="{c}?v={self.versao_estatico(c)}">' for c in pg.get("css", []))
+        extra_js = "".join(f'<script src="{j}?v={self.versao_estatico(j)}" defer></script>\n' for j in pg.get("js", []))
         doc = f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -317,14 +331,14 @@ class Filial:
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/site.css?v={versao_css}">{extra_css}
   <script type="application/ld+json">{ld}</script>
-{self.medicao_head()}</head>
+{self.medicao_head(bool(pg.get("sem_pixel")))}</head>
 <body>
 {self.cabecalho(caminho)}
 <main id="conteudo">
 {corpo}
 </main>
 {self.rodape()}
-<script src="/assets/site.js?v={versao_js}" defer></script>
+{extra_js}<script src="/assets/site.js?v={versao_js}" defer></script>
 {'<script src="/consentimento.js?v=' + versao(NUCLEO / 'consentimento.js') + '" defer></script>' + chr(10) if self.medicao else ''}</body>
 </html>
 """
@@ -335,6 +349,12 @@ class Filial:
         else:
             destino = caminho.strip("/") + "/index.html"
         return Path(destino), doc
+
+    def versao_estatico(self, caminho: str) -> str:
+        arquivo = self.pasta / "estaticos" / caminho.lstrip("/")
+        if not arquivo.is_file():
+            raise ErroDeGeracao(f'{caminho} não existe em filiais/{self.slug}/estaticos/')
+        return versao(arquivo)
 
     def sitemap(self) -> str:
         data = self.dados["atualizado_em"]

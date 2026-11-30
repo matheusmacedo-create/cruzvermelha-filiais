@@ -76,6 +76,8 @@ arquivos do hPanel ou API de arquivos) e rodar `conferir_no_ar.py`. Os PNG apare
 
 ## Próximos passos
 
+0. Calculadora gestacional de Itaguaí (`/calculadora-gestacional/`), com cadastro e avisos por e-mail:
+   pronta no repositório, **não publicada**. Como funciona e como instalar: `docs/gravidez-itaguai.md`.
 1. Núcleo de doação pela Únicopag (`/doe/`), começando por Itaguaí, com banco próprio por filial.
 2. Painel do diretor de cada filial.
 3. Lista de conferência para filial nova (CNPJ ativo, domínio no nome da filial, conta Únicopag,

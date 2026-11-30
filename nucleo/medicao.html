@@ -9,6 +9,7 @@
     gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
   </script>
+  <!-- PIXEL -->
   <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -21,6 +22,7 @@
   fbq('init', '__PIXEL__');
   fbq('track', 'PageView');
   </script>
+  <!-- /PIXEL -->
   <script>
     (function () {
       var GTAG = 'https://www.googletagmanager.com/gtag/js?id=__GA__';
@@ -50,9 +52,10 @@
           ad_personalization: c.marketing ? 'granted' : 'denied'
         });
         if (c.estatistica && !configurado) { configurado = true; gtag('config', '__GA__'); }
-        fbq('consent', c.marketing ? 'grant' : 'revoke');
+        // Página sem Pixel (marca "sem_pixel" no filial.json): o fbq nem existe e nada da Meta é baixado.
+        if (window.fbq) fbq('consent', c.marketing ? 'grant' : 'revoke');
         if (c.estatistica) baixar(GTAG);
-        if (c.marketing) baixar(PIXEL);
+        if (c.marketing && window.fbq) baixar(PIXEL);
       }
       window.__PREFIXO__Medicao = { ler: ler, aplicar: aplicar };
       // Clique nos contatos da filial (WhatsApp, e-mail, telefone): só é registrado com a estatística aceita.

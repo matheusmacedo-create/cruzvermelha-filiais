@@ -1,0 +1,223 @@
+
+<section class="gr-topo">
+  <div class="wrap">
+    <p class="eyebrow">Gestação</p>
+    <h1>Calculadora gestacional</h1>
+    <p class="gr-sub">Descubra com quantas semanas você está, o mês, o trimestre, a data provável do parto e as datas do seu pré-natal no SUS.</p>
+    <p class="gr-privado">{{icone cadeado}} <span>A conta é feita no seu celular. Nada do que você digita na calculadora é enviado.</span></p>
+
+    <form class="gr-calc" id="gr-form" novalidate>
+      <fieldset>
+        <legend>Calcular a partir de</legend>
+        <div class="gr-metodos">
+          <label><input type="radio" name="metodo" value="dum" checked><span>Última menstruação</span></label>
+          <label><input type="radio" name="metodo" value="usg"><span>Ultrassom</span></label>
+          <label><input type="radio" name="metodo" value="dpp"><span>Data do parto</span></label>
+          <label><input type="radio" name="metodo" value="concepcao"><span>Concepção</span></label>
+        </div>
+      </fieldset>
+
+      <div data-metodo="dum">
+        <div class="gr-campo">
+          <label for="gr-dum">Primeiro dia da última menstruação</label>
+          <input type="date" id="gr-dum" name="dum" autocomplete="off">
+        </div>
+      </div>
+      <div data-metodo="usg" hidden>
+        <div class="gr-campo">
+          <label for="gr-exame">Data do ultrassom</label>
+          <input type="date" id="gr-exame" name="exame" autocomplete="off">
+        </div>
+        <div class="gr-duplo">
+          <div class="gr-campo">
+            <label for="gr-exame-s">Semanas no laudo</label>
+            <input type="number" id="gr-exame-s" name="exame_semanas" inputmode="numeric" min="4" max="42" step="1">
+          </div>
+          <div class="gr-campo">
+            <label for="gr-exame-d">E dias</label>
+            <input type="number" id="gr-exame-d" name="exame_dias" inputmode="numeric" min="0" max="6" step="1" value="0">
+          </div>
+        </div>
+        <p class="pequeno">Use o ultrassom mais antigo que você tiver: é o do começo da gestação que a equipe de saúde usa para ajustar a data.</p>
+      </div>
+      <div data-metodo="dpp" hidden>
+        <div class="gr-campo">
+          <label for="gr-dpp-informada">Data provável do parto</label>
+          <input type="date" id="gr-dpp-informada" name="dpp_informada" autocomplete="off">
+          <p class="pequeno">A que está na sua caderneta ou no laudo do ultrassom.</p>
+        </div>
+      </div>
+      <div data-metodo="concepcao" hidden>
+        <div class="gr-campo">
+          <label for="gr-concepcao">Data provável da concepção</label>
+          <input type="date" id="gr-concepcao" name="concepcao" autocomplete="off">
+          <p class="pequeno">Se não tiver certeza, prefira a data da última menstruação.</p>
+        </div>
+      </div>
+
+      <button type="submit" class="botao botao-vermelho">Calcular</button>
+      <p class="gr-erro" id="gr-erro" role="alert"></p>
+    </form>
+
+    <div class="gr-resultado" id="gr-resultado" aria-live="polite" hidden></div>
+
+    <section class="gr-cadastro" id="gr-cadastro" aria-labelledby="gr-cadastro-t" hidden>
+      <h2 id="gr-cadastro-t">Receba seu calendário por e-mail</h2>
+      <p>Mandamos agora a data do parto e todas as datas do seu pré-natal para o seu e-mail. Se você quiser, também avisamos antes de cada etapa: primeiro ultrassom, vacina dTpa, teste da glicose, 3º trimestre e reta final. É grátis.</p>
+      <form id="gr-cadastro-form" novalidate>
+        <div class="gr-campo">
+          <label for="gr-email">Seu e-mail</label>
+          <input type="email" id="gr-email" name="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="gr-isca" aria-hidden="true">
+          <label for="gr-site">Não preencha este campo</label>
+          <input type="text" id="gr-site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="dpp" value="">
+        <label class="gr-aceite">
+          <input type="checkbox" name="aceite" required>
+          <span>Autorizo a {{f nome}} a guardar o meu e-mail e a data provável do parto, que indica uma gravidez (dado de saúde), só para me enviar este calendário e os avisos. Posso cancelar e apagar tudo por um link em cada e-mail. Veja a <a href="/privacidade/#gravidez">política de privacidade</a>.</span>
+        </label>
+        <button type="submit" class="botao botao-vermelho">Receber meu calendário</button>
+        <p class="gr-erro" id="gr-recado" role="alert"></p>
+        <p class="pequeno">Não vendemos nem cedemos o seu e-mail. Depois da data do parto, os avisos param e os dados são apagados.</p>
+      </form>
+    </section>
+
+    <div id="gr-datas-caixa" hidden></div>
+  </div>
+</section>
+
+<div class="gr-conteudo">
+<section class="secao">
+  <div class="wrap texto">
+    <h2 id="pre-natal">O pré-natal no SUS, mês a mês</h2>
+    <p>O pré-natal é o acompanhamento de saúde da gestação. <b>No SUS, ele é gratuito</b> e inclui consultas, exames, vacinas e orientações. Comece o quanto antes, de preferência até a 12ª semana, na Unidade Básica de Saúde (UBS) mais perto da sua casa.</p>
+    <p>O Ministério da Saúde recomenda no mínimo sete consultas, intercaladas entre médica(o) e enfermeira(o), e pelo menos uma consulta com dentista. Não existe alta do pré-natal: o acompanhamento segue até o parto e depois dele.</p>
+    <div class="gr-rolar">
+      <table class="gr-tabela">
+        <thead><tr><th>Fase da gestação</th><th>Consultas</th></tr></thead>
+        <tbody>
+          <tr><td>Até 28 semanas</td><td>Uma por mês</td></tr>
+          <tr><td>Da 28ª à 36ª semana</td><td>A cada 15 dias</td></tr>
+          <tr><td>A partir da 36ª semana</td><td>Toda semana</td></tr>
+          <tr><td>Depois do parto</td><td>Pelo menos duas: uma na primeira semana depois da saída da maternidade e outra perto dos 30 dias</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Exames que podem ser pedidos</h3>
+    <ul>
+      <li><b>1º trimestre ou primeira consulta:</b> hemograma, tipo de sangue e fator Rh, glicemia em jejum, testes rápidos de sífilis, HIV e hepatites B e C, toxoplasmose, exame de urina e urocultura, entre outros. O ultrassom obstétrico é feito, de preferência, entre 7 e 12 semanas.</li>
+      <li><b>2º trimestre:</b> teste oral de tolerância à glicose (75 g), de preferência entre 24 e 28 semanas.</li>
+      <li><b>3º trimestre:</b> repetem-se hemograma, glicemia, testes de sífilis e HIV e exame de urina, entre outros.</li>
+    </ul>
+    <p>Alguns exames dependem da sua história de saúde e da região onde você mora. Você tem o direito de entender para que serve cada um.</p>
+
+    <h3>Vacinas na gestação</h3>
+    <ul>
+      <li><b>dTpa</b> (difteria, tétano e coqueluche): a partir da 20ª semana, em toda gestação, mesmo que já tenha tomado em outra gravidez.</li>
+      <li><b>VSR</b> (vírus sincicial respiratório): a partir da 28ª semana. Protege o bebê contra bronquiolite e pneumonia nos primeiros meses.</li>
+      <li><b>Gripe (influenza):</b> uma dose por temporada, em qualquer fase da gestação.</li>
+      <li><b>Covid-19:</b> uma dose a cada gestação, conforme a orientação da equipe.</li>
+      <li><b>Hepatite B:</b> se o esquema não estiver completo, iniciar ou completar as 3 doses.</li>
+    </ul>
+    <p>Se alguma vacina não puder ser aplicada durante a gestação, ela é oferecida depois do parto.</p>
+  </div>
+</section>
+
+<section class="secao secao-suave">
+  <div class="wrap texto">
+    <h2 id="sinais-de-alerta">Sinais de alerta: procure atendimento imediatamente</h2>
+    <p>Procure o serviço de saúde mais próximo, a UBS ou a sua maternidade de referência se tiver:</p>
+    <ul class="gr-sinais">
+      <li>Pressão mais alta que o habitual ou acima de 14 por 9 (140 x 90 mmHg)</li>
+      <li>Sangramento vaginal</li>
+      <li>Dor forte ou que não passa na barriga</li>
+      <li>Febre de 37,8 °C ou mais</li>
+      <li>Dor de cabeça forte ou que não melhora</li>
+      <li>Visão turva, pontos cegos, flashes ou sensibilidade à luz</li>
+      <li>Dor forte na região do estômago, logo abaixo das mamas</li>
+      <li>Dor ou ardência ao urinar</li>
+      <li>Inchaço de repente no rosto, nas mãos ou nas pernas</li>
+      <li>O bebê se mexendo menos ou sem se mexer, principalmente mais de 4 horas sem movimento depois de 20 semanas</li>
+      <li>Manchas vermelhas na pele ou olhos vermelhos</li>
+      <li>Mal-estar forte ou sensação de que algo não está bem</li>
+      <li>Dor forte no peito</li>
+      <li>Falta de ar</li>
+      <li>Convulsão ou desmaio</li>
+    </ul>
+    <p class="gr-urgente">Em emergência, ligue para o SAMU: <a href="tel:192">192</a>.</p>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap texto">
+    <h2 id="semanas-e-meses">Semanas, meses e trimestres</h2>
+    <p>A equipe de saúde conta a gestação em semanas, porque o bebê muda muito de uma semana para outra. Esta é a tabela da Caderneta Brasileira da Gestante:</p>
+    <div class="gr-rolar">
+      <table class="gr-tabela">
+        <thead><tr><th>Trimestre</th><th>Mês</th><th>Semanas</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">1º trimestre</td><td>1º mês</td><td>1ª a 4ª</td></tr>
+          <tr><td>2º mês</td><td>5ª a 8ª</td></tr>
+          <tr><td>3º mês</td><td>9ª a 13ª</td></tr>
+          <tr><td rowspan="3">2º trimestre</td><td>4º mês</td><td>14ª a 17ª</td></tr>
+          <tr><td>5º mês</td><td>18ª a 22ª</td></tr>
+          <tr><td>6º mês</td><td>23ª a 27ª</td></tr>
+          <tr><td rowspan="3">3º trimestre</td><td>7º mês</td><td>28ª a 31ª</td></tr>
+          <tr><td>8º mês</td><td>32ª a 35ª</td></tr>
+          <tr><td>9º mês</td><td>a partir da 36ª</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="como-calcula">Como a conta é feita</h2>
+    <ul>
+      <li><b>Pela última menstruação:</b> a data provável do parto é 40 semanas (280 dias) depois do primeiro dia da última menstruação. A idade gestacional é contada a partir desse dia.</li>
+      <li><b>Pela concepção:</b> a ovulação costuma acontecer cerca de duas semanas depois do início da menstruação; por isso a calculadora soma 266 dias à data da concepção.</li>
+      <li><b>Pelo ultrassom:</b> a calculadora volta, a partir da data do exame, as semanas e os dias do laudo. Se o ultrassom do começo da gestação der uma data diferente da menstruação, a equipe de saúde pode ajustar a data provável do parto.</li>
+    </ul>
+    <p>A data provável do parto é uma estimativa. Quem confirma as datas é a sua equipe de saúde.</p>
+  </div>
+</section>
+
+<section class="secao secao-suave">
+  <div class="wrap texto">
+    <h2 id="direitos">Seus direitos na gestação e no parto</h2>
+    <ul>
+      <li><b>Acompanhante:</b> você pode escolher uma pessoa de confiança para estar ao seu lado nas consultas, no trabalho de parto, no parto (normal ou cesariana) e no pós-parto (Lei nº 11.108/2005 e Lei nº 14.737/2023).</li>
+      <li><b>Doula:</b> se você pedir, a doula pode estar presente na maternidade durante o trabalho de parto e o pós-parto imediato, sem tirar o lugar do acompanhante (Lei nº 15.381/2026).</li>
+      <li><b>Informação:</b> ser informada sobre todo procedimento e participar das decisões sobre o seu parto.</li>
+    </ul>
+    <h3 id="plano-de-parto">Plano de parto</h3>
+    <p>É um documento em que você anota como deseja o cuidado no parto e no nascimento: quem será o acompanhante, as posições, as formas de alívio da dor, os cuidados com o bebê logo depois do nascimento. Ele pode ser levado para a maternidade e conversado com a equipe. Não é um contrato e pode ser revisto a qualquer momento. A Caderneta Brasileira da Gestante traz um modelo para preencher.</p>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="wrap texto gr-faq">
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <details><summary>Como saber de quantas semanas estou?</summary><p>Informe na calculadora o primeiro dia da última menstruação. Se você já fez ultrassom, use a opção “Ultrassom”, com as semanas e os dias do laudo do exame mais antigo.</p></details>
+    <details><summary>A data provável do parto é certa?</summary><p>Não: é uma estimativa de 40 semanas a partir da última menstruação. A equipe de saúde pode ajustá-la pelo ultrassom do começo da gestação.</p></details>
+    <details><summary>Quantas consultas de pré-natal devo fazer?</summary><p>O Ministério da Saúde recomenda no mínimo sete consultas, intercaladas entre médica(o) e enfermeira(o), e pelo menos uma com dentista. Até 28 semanas, uma por mês; da 28ª à 36ª, a cada 15 dias; depois, toda semana.</p></details>
+    <details><summary>O pré-natal no SUS é de graça?</summary><p>Sim. No SUS, o pré-natal é gratuito e inclui consultas, exames, vacinas e orientações. Procure a UBS mais perto da sua casa.</p></details>
+    <details><summary>Quando tomar a vacina dTpa?</summary><p>A partir da 20ª semana, em toda gestação, mesmo que você já tenha tomado em outra gravidez.</p></details>
+    <details><summary>O que vocês fazem com o meu e-mail?</summary><p>Só mandamos o calendário e, se você confirmar, os avisos de cada etapa. Você cancela quando quiser por um link em cada e-mail, e apagamos tudo depois da data do parto. Detalhes na <a href="/privacidade/#gravidez">política de privacidade</a>.</p></details>
+  </div>
+</section>
+
+<section class="secao secao-suave">
+  <div class="wrap texto">
+    <h2>Por que a Cruz Vermelha oferece esta calculadora</h2>
+    <p>A {{f nome}} oferece esta calculadora e os avisos por e-mail de graça, como parte da sua missão: prevenir e aliviar o sofrimento humano, contribuindo para a defesa da vida, da saúde e da dignidade humana. <a class="seta" href="/quem-somos/">Conheça a filial</a></p>
+    <p class="pequeno">Esta página informa; ela não substitui o pré-natal nem a orientação da sua equipe de saúde. Atualizada em 30 de novembro de 2026.</p>
+    <h3>Fontes</h3>
+    <ol class="gr-fontes">
+      <li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf" rel="noopener" target="_blank">Caderneta Brasileira da Gestante</a>, 1ª edição, 2026: pré-natal, consultas, exames, vacinas, sinais de alerta, meses e trimestres, direitos e plano de parto.</li>
+      <li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/g/gravidez/pre-natal" rel="noopener" target="_blank">Pré-natal</a>: onde procurar atendimento.</li>
+      <li>Manual MSD, versão para a família. <a href="https://www.msdmanuals.com/pt/casa/problemas-de-sa%C3%BAde-feminina/gesta%C3%A7%C3%A3o-normal/exame-de-gravidez-e-data-prevista-do-parto" rel="noopener" target="_blank">Exame de gravidez e data prevista do parto</a> (atualizado em setembro de 2024): cálculo da data provável do parto e da idade gestacional.</li>
+    </ol>
+  </div>
+</section>
+</div>

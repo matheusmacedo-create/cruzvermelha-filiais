@@ -1,0 +1,4 @@
+Options -Indexes
+<Files "avisos.php">
+  Require all denied
+</Files>

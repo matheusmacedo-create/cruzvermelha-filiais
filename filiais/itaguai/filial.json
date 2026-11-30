@@ -1,7 +1,7 @@
 {
   "slug": "itaguai",
   "dominio": "cruzvermelhaitaguai.org",
-  "atualizado_em": "2026-11-16",
+  "atualizado_em": "2026-11-30",
   "filial": {
     "_fonte": "Comprovante de Inscrição e de Situação Cadastral no CNPJ, emitido pela Receita Federal em 23/06/2026",
     "nome": "Cruz Vermelha Brasileira – Filial do Município de Itaguaí",
@@ -128,6 +128,21 @@
         "titulo": "Fale com a filial",
         "texto": "Nossa sede fica na Mazomba, em Itaguaí."
       },
+      "complementos": true
+    },
+    {
+      "caminho": "/calculadora-gestacional/",
+      "arquivo": "calculadora-gestacional.html",
+      "titulo": "Calculadora gestacional: semanas de gravidez e data do parto – Cruz Vermelha Itaguaí",
+      "descricao": "Calcule as semanas de gravidez, o mês, o trimestre e a data provável do parto. Veja as datas do pré-natal no SUS e receba um aviso antes de cada etapa.",
+      "foto_social": "centro50",
+      "css": [
+        "/assets/gravidez.css"
+      ],
+      "js": [
+        "/assets/gravidez.js"
+      ],
+      "sem_pixel": true,
       "complementos": true
     },
     {

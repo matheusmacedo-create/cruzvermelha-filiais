@@ -1,0 +1,122 @@
+# Calculadora gestacional e calendário da gestação (Itaguaí)
+
+Criada em 30/11/2026 para o Google Ad Grants de Itaguaí: é a página de destino da campanha de gravidez
+(`/calculadora-gestacional/`) e a forma de cadastro (lead) do nicho. **Ainda não publicada.**
+
+## O que a página faz
+
+1. **Calculadora no topo**, por quatro caminhos: última menstruação, ultrassom (data, semanas e dias do
+   laudo), data provável do parto e concepção. A conta roda no navegador; nada do que se digita sai do
+   aparelho.
+2. **Resultado**: semanas e dias, mês e trimestre (tabela da Caderneta), data provável do parto, quanto
+   falta e uma barra até 40 semanas.
+3. **Logo abaixo do resultado, o cadastro**: só e-mail e um aceite específico (gravidez é dado de saúde,
+   LGPD art. 11, I). É o ponto em que nenhuma concorrente pede o contato.
+4. **As datas do pré-natal** (linha do tempo), com botões para salvar na agenda (.ics) e imprimir.
+5. Conteúdo com fonte: pré-natal no SUS, exames, vacinas, sinais de alerta, meses e trimestres, como a
+   conta é feita, direitos (acompanhante, doula, plano de parto) e perguntas frequentes.
+
+O que veio de cada concorrente (levantamento de 30/11/2026):
+
+| Página | O que aproveitamos |
+| --- | --- |
+| Fetalmed | Vários caminhos de cálculo; calendário do pré-natal no resultado; data de atualização à vista |
+| Tua Saúde | Tabela de semanas em meses; perguntas frequentes; lista de fontes |
+| Espaço Amãe | Calculadora logo no começo; explicação de quando o ultrassom ajusta a data |
+| Flo | O aviso de que a conta não sai do aparelho |
+| BabyCenter | O modelo de cadastro: data do parto em troca do acompanhamento por e-mail |
+| SOGESP, Origem Med, Pampers | O que não fazer: calculadora escondida atrás de menus, formulário quebrado, conteúdo sem fonte |
+
+## Fontes do conteúdo
+
+- Ministério da Saúde, **Caderneta Brasileira da Gestante**, 1ª edição, 2026 (pré-natal, consultas,
+  exames, vacinas, sinais de alerta, meses e trimestres, direitos, plano de parto):
+  https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-mulher/publicacoes/caderneta-brasileira-da-gestante.pdf
+- Ministério da Saúde, página Pré-natal (onde procurar atendimento).
+- Manual MSD, versão para a família, "Exame de gravidez e data prevista do parto" (set. 2024): data provável
+  do parto = última menstruação + 280 dias; concepção + 266 dias; ajuste pelo ultrassom do começo.
+
+Texto de saúde novo só entra com fonte oficial. As datas do pré-natal existem em dois lugares e precisam
+ficar iguais: `filiais/itaguai/estaticos/assets/gravidez.js` (`MARCOS`) e
+`filiais/itaguai/estaticos/api/lib/gravidez.php` (`GR_MARCOS`, campo `resumo`).
+
+## Arquivos
+
+| Arquivo | Papel |
+| --- | --- |
+| `filiais/itaguai/paginas/calculadora-gestacional.html` | O texto da página |
+| `filiais/itaguai/estaticos/assets/gravidez.css` e `gravidez.js` | Estilo e calculadora (só esta página carrega) |
+| `filiais/itaguai/estaticos/api/gravidez.php` | Cadastro, confirmação dos avisos e saída |
+| `filiais/itaguai/estaticos/api/avisos.php` | Avisos diários e limpeza (só linha de comando, cron) |
+| `filiais/itaguai/estaticos/api/lib/gravidez.php` | Datas, banco, e-mails e envio pelo Resend |
+| `filiais/itaguai/paginas/privacidade.html` | Seção `#gravidez` e Resend como operador |
+
+A página tem `"sem_pixel": true` no `filial.json`: o Pixel da Meta não carrega nela, mesmo com
+consentimento (a Meta trata o endereço visitado como dado de saúde). O Google Analytics, com
+consentimento, recebe só os eventos `ferramenta_usada`, `agenda_salva` e `cadastro_lembrete`, sem datas
+nem e-mail.
+
+## Como funciona o cadastro
+
+1. A pessoa calcula, deixa o e-mail e marca o aceite. O servidor guarda e-mail, data provável do parto,
+   data e versão do aceite e a campanha (utm), e manda **o calendário** na hora.
+2. O calendário traz o botão **"Quero os avisos"**. Só quem confirma recebe os avisos (proteção contra
+   alguém cadastrar o e-mail de outra pessoa).
+3. O `avisos.php`, uma vez por dia, manda o aviso de cada etapa que chega: 7 semanas (ultrassom), 20
+   (dTpa e movimentos do bebê), 24 (glicose), 28 (3º trimestre, VSR, plano de parto), 36 (consultas
+   semanais, maternidade, acompanhante) e 37 (sinais do parto). Etapas que já tinham passado no dia do
+   cadastro não são mandadas.
+4. Todo e-mail tem "cancelar e apagar" (e o cabeçalho de descadastro em um clique). Cancelar apaga o
+   registro na hora. O `avisos.php` apaga tudo 30 dias depois da data provável do parto e os cadastros
+   não confirmados em 30 dias.
+5. Proteções: campo-armadilha para robôs, só aceita pedidos do próprio site, até 5 cadastros por hora
+   por endereço (o IP fica só em hash, por 24 horas), mesmo e-mail recebe de novo no máximo a cada 10
+   minutos.
+
+## Instalar no servidor (Hostinger, conta da filial)
+
+Nada disso entra no Git. Fazer só com o OK do responsável.
+
+1. Criar, **fora** do `public_html`, as pastas `domains/cruzvermelhaitaguai.org/config/` e
+   `domains/cruzvermelhaitaguai.org/dados/` (a segunda com escrita para o PHP).
+2. Criar `domains/cruzvermelhaitaguai.org/config/config-gravidez.php`:
+
+   ```php
+   <?php
+   return [
+     'banco' => 'sqlite:/home/<conta>/domains/cruzvermelhaitaguai.org/dados/gravidez.sqlite',
+     'segredo' => '<64 caracteres aleatórios>',
+     'site' => 'https://cruzvermelhaitaguai.org',
+     'remetente' => 'Cruz Vermelha Itaguaí <avisos@cruzvermelhaitaguai.org>',
+     'responder_para' => 'contato@cruzvermelhaitaguai.org',
+     'resend_chave' => '<chave do Resend da filial>',
+   ];
+   ```
+
+3. No Resend da filial, verificar o domínio `cruzvermelhaitaguai.org` (registros DNS na Hostinger) antes
+   do primeiro envio. Sem domínio verificado, o Resend recusa o remetente.
+4. Gerar (`python3 scripts/gerar.py itaguai`) e enviar `dist/itaguai/`, inclusive `api/` com os dois
+   `.htaccess` (eles bloqueiam a `lib/` e o `avisos.php` pela web).
+5. Cron diário no hPanel, às 9h de Brasília:
+   `php /home/<conta>/domains/cruzvermelhaitaguai.org/public_html/api/avisos.php`
+6. Conferir: um cadastro de teste com e-mail da equipe, o "Quero os avisos", o "cancelar e apagar", e
+   `https://cruzvermelhaitaguai.org/api/lib/gravidez.php` e `/api/avisos.php` respondendo 403 ou 404.
+
+## Testar sem servidor
+
+Com `CVB_GRAVIDEZ_CONFIG` apontando para uma configuração com `'modo_teste' => true` e
+`'pasta_teste' => '/tmp/emails'`, os e-mails viram arquivos HTML em vez de ir para o Resend:
+
+```bash
+python3 scripts/gerar.py itaguai
+CVB_GRAVIDEZ_CONFIG=/tmp/config-gravidez.php php -S 127.0.0.1:8099 -t dist/itaguai
+CVB_GRAVIDEZ_CONFIG=/tmp/config-gravidez.php php dist/itaguai/api/avisos.php
+```
+
+## Pendências
+
+- Publicar (com OK do responsável), seguindo "Instalar no servidor".
+- Ligar a conta do Grants de Itaguaí no AdCopilot, criar a conversão do cadastro e a campanha.
+- Uma enfermeira ou obstetra revisar o texto e aparecer como revisora, com registro profissional: é o
+  principal sinal de confiança das páginas que lideram o Google.
+- Trocar a chave do Resend que passou pelo chat em 30/11/2026, depois de instalada.
