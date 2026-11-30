@@ -1,4 +1,5 @@
 Options -Indexes
-<Files "avisos.php">
+# O cron e a configuração (chave do Resend) nunca respondem pela web.
+<FilesMatch "^(avisos\.php|config.*\.php)$">
   Require all denied
-</Files>
+</FilesMatch>

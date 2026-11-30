@@ -5,9 +5,13 @@ declare(strict_types=1);
  * Calendário da gestação (Cruz Vermelha Brasileira – Filial de Itaguaí).
  *
  * Usado por api/gravidez.php (cadastro, confirmação e saída) e por api/avisos.php (avisos diários, cron).
- * Segredos e dados ficam FORA do public_html e fora do Git:
- *   domains/cruzvermelhaitaguai.org/config/config-gravidez.php   chave do Resend, segredo, banco
- *   domains/cruzvermelhaitaguai.org/dados/gravidez.sqlite        os cadastros
+ * Segredos e dados ficam fora do Git:
+ *   public_html/api/config-gravidez.php                         chave do Resend, segredo, banco (o .htaccess
+ *                                                                da pasta bloqueia o acesso pela web; a API de
+ *                                                                arquivos da Hostinger só grava no public_html)
+ *   domains/cruzvermelhaitaguai.org/dados/gravidez.sqlite        os cadastros, FORA do public_html (a pasta é
+ *                                                                criada pelo próprio PHP na primeira vez)
+ * Funciona em PHP 7.4 ou mais novo.
  * Passo a passo da instalação: docs/gravidez-itaguai.md, no repositório cruzvermelha-filiais.
  *
  * As datas do pré-natal (GR_MARCOS) são as mesmas de assets/gravidez.js: mudou lá, muda aqui.
@@ -70,7 +74,7 @@ function gr_config(): array
     if ($c !== null) {
         return $c;
     }
-    $arquivo = getenv('CVB_GRAVIDEZ_CONFIG') ?: dirname(__DIR__, 3) . '/config/config-gravidez.php';
+    $arquivo = getenv('CVB_GRAVIDEZ_CONFIG') ?: dirname(__DIR__) . '/config-gravidez.php';
     if (!is_file($arquivo)) {
         throw new ErroGravidez('configuração não encontrada');
     }
@@ -93,8 +97,12 @@ function gr_db(): PDO
         return $pdo;
     }
     $dsn = gr_config()['banco'];
-    if (!str_starts_with($dsn, 'sqlite:')) {
+    if (strncmp($dsn, 'sqlite:', 7) !== 0) {
         throw new ErroGravidez('o banco precisa ser SQLite (sqlite:/caminho/fora/do/public_html)');
+    }
+    $pasta = dirname(substr($dsn, 7));
+    if (!is_dir($pasta) && !mkdir($pasta, 0700, true) && !is_dir($pasta)) {
+        throw new ErroGravidez('não foi possível criar a pasta do banco');
     }
     $pdo = new PDO($dsn, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
     $pdo->exec('PRAGMA busy_timeout = 5000');
@@ -107,6 +115,7 @@ function gr_db(): PDO
         criado_em TEXT NOT NULL,
         aceite_versao TEXT NOT NULL,
         aceite_em TEXT NOT NULL,
+        calendario_enviado_em TEXT,
         confirmado_em TEXT,
         ultimo_marco TEXT,
         ultimo_envio TEXT,
@@ -305,8 +314,21 @@ function gr_email_marco(array $cad, array $m): array
     return [$m['assunto'], gr_moldura($m['assunto'], $miolo, $cad['token']), $texto];
 }
 
+// Manda o calendário e registra o envio. Se o Resend recusar (domínio não verificado, fora do ar), o
+// cadastro fica na fila e o avisos.php tenta de novo.
+function gr_mandar_calendario(array $cad): bool
+{
+    [$assunto, $html, $texto] = gr_email_calendario($cad);
+    if (!gr_enviar($cad['email'], $assunto, $html, $texto, $cad['token'])) {
+        return false;
+    }
+    $agora = gmdate('c');
+    gr_db()->prepare('UPDATE gr_cadastros SET calendario_enviado_em = ?, ultimo_envio = ? WHERE token = ?')->execute([$agora, $agora, $cad['token']]);
+    return true;
+}
+
 // ---------------------------------------------------------------- páginas simples (confirmar, sair)
-function gr_pagina(string $titulo, string $miolo, int $status = 200): never
+function gr_pagina(string $titulo, string $miolo, int $status = 200): void
 {
     http_response_code($status);
     header('Content-Type: text/html; charset=utf-8');
@@ -315,7 +337,7 @@ function gr_pagina(string $titulo, string $miolo, int $status = 200): never
     $site = '';
     try {
         $site = rtrim(gr_config()['site'], '/');
-    } catch (Throwable) {
+    } catch (Throwable $e) {
     }
     echo '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">'
         . '<title>' . gr_h($titulo) . ' – Cruz Vermelha Itaguaí</title>'

@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/lib/gravidez.php';
 
-function gr_json(array $dados, int $status = 200): never
+function gr_json(array $dados, int $status = 200): void
 {
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
@@ -91,7 +91,7 @@ try {
             if ($existe['ultimo_envio'] && strtotime($existe['ultimo_envio']) > time() - 600) {
                 gr_json(['ok' => true]);
             }
-            $db->prepare('UPDATE gr_cadastros SET dpp = ?, aceite_versao = ?, aceite_em = ?, ultimo_marco = ?, origem = ? WHERE id = ?')
+            $db->prepare('UPDATE gr_cadastros SET dpp = ?, aceite_versao = ?, aceite_em = ?, ultimo_marco = ?, origem = ?, calendario_enviado_em = NULL WHERE id = ?')
                 ->execute([gr_ymd($dpp), GR_ACEITE_VERSAO, $agora, $vencido['id'] ?? null, $origemTxt, $existe['id']]);
             $cad = array_merge($existe, ['dpp' => gr_ymd($dpp)]);
         } else {
@@ -99,15 +99,8 @@ try {
             $db->prepare('INSERT INTO gr_cadastros (email, dpp, token, criado_em, aceite_versao, aceite_em, ultimo_marco, origem) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
                 ->execute([$email, $cad['dpp'], $cad['token'], $agora, GR_ACEITE_VERSAO, $agora, $vencido['id'] ?? null, $origemTxt]);
         }
-        [$assunto, $html, $texto] = gr_email_calendario($cad);
-        if (!gr_enviar($email, $assunto, $html, $texto, $cad['token'])) {
-            if (!$existe) {
-                $db->prepare('DELETE FROM gr_cadastros WHERE token = ?')->execute([$cad['token']]);
-            }
-            gr_json(['ok' => false, 'erro' => 'Não conseguimos enviar o e-mail agora. Tente de novo em alguns minutos.'], 502);
-        }
-        $db->prepare('UPDATE gr_cadastros SET ultimo_envio = ? WHERE token = ?')->execute([$agora, $cad['token']]);
-        gr_json(['ok' => true]);
+        // O cadastro já está guardado. Se o envio falhar agora, o avisos.php manda o calendário depois.
+        gr_json(['ok' => true, 'enviado' => gr_mandar_calendario($cad)]);
     }
 
     // ------------------------------------------------------------ confirmar os avisos

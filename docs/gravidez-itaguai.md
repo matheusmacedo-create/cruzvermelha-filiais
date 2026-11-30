@@ -59,10 +59,12 @@ nem e-mail.
 ## Como funciona o cadastro
 
 1. A pessoa calcula, deixa o e-mail e marca o aceite. O servidor guarda e-mail, data provável do parto,
-   data e versão do aceite e a campanha (utm), e manda **o calendário** na hora.
+   data e versão do aceite e a campanha (utm), e manda **o calendário** na hora. Se o Resend recusar
+   (domínio não verificado, serviço fora do ar), o cadastro fica guardado e o `avisos.php` manda o
+   calendário na próxima hora em que o envio funcionar, por até 7 dias.
 2. O calendário traz o botão **"Quero os avisos"**. Só quem confirma recebe os avisos (proteção contra
    alguém cadastrar o e-mail de outra pessoa).
-3. O `avisos.php`, uma vez por dia, manda o aviso de cada etapa que chega: 7 semanas (ultrassom), 20
+3. O `avisos.php`, de hora em hora (avisos só das 8h às 20h de Brasília), manda o aviso de cada etapa que chega: 7 semanas (ultrassom), 20
    (dTpa e movimentos do bebê), 24 (glicose), 28 (3º trimestre, VSR, plano de parto), 36 (consultas
    semanais, maternidade, acompanhante) e 37 (sinais do parto). Etapas que já tinham passado no dia do
    cadastro não são mandadas.
@@ -77,9 +79,10 @@ nem e-mail.
 
 Nada disso entra no Git. Fazer só com o OK do responsável.
 
-1. Criar, **fora** do `public_html`, as pastas `domains/cruzvermelhaitaguai.org/config/` e
-   `domains/cruzvermelhaitaguai.org/dados/` (a segunda com escrita para o PHP).
-2. Criar `domains/cruzvermelhaitaguai.org/config/config-gravidez.php`:
+1. O banco fica **fora** do `public_html`, em `domains/cruzvermelhaitaguai.org/dados/`; o próprio PHP cria a
+   pasta na primeira vez.
+2. Criar `public_html/api/config-gravidez.php` (a API de arquivos da Hostinger só grava dentro do
+   `public_html`; o `api/.htaccess` bloqueia `config*.php` pela web, e o arquivo só devolve um array):
 
    ```php
    <?php
@@ -97,10 +100,10 @@ Nada disso entra no Git. Fazer só com o OK do responsável.
    do primeiro envio. Sem domínio verificado, o Resend recusa o remetente.
 4. Gerar (`python3 scripts/gerar.py itaguai`) e enviar `dist/itaguai/`, inclusive `api/` com os dois
    `.htaccess` (eles bloqueiam a `lib/` e o `avisos.php` pela web).
-5. Cron diário no hPanel, às 9h de Brasília:
+5. Cron de hora em hora (hPanel ou API da Hostinger, `cron-jobs`):
    `php /home/<conta>/domains/cruzvermelhaitaguai.org/public_html/api/avisos.php`
 6. Conferir: um cadastro de teste com e-mail da equipe, o "Quero os avisos", o "cancelar e apagar", e
-   `https://cruzvermelhaitaguai.org/api/lib/gravidez.php` e `/api/avisos.php` respondendo 403 ou 404.
+   `/api/lib/gravidez.php`, `/api/avisos.php` e `/api/config-gravidez.php` respondendo 403 ou 404.
 
 ## Testar sem servidor
 

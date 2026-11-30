@@ -225,9 +225,13 @@
         .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
         .then(function (j) {
           if (j && j.ok) {
-            cad.innerHTML = '<div class="gr-ok" role="status"><h3>Pronto! Seu calendário está a caminho.</h3>' +
-              '<p>Mandamos as datas para <b>' + esc(email) + '</b>. Para receber também um aviso antes de cada etapa, toque em <b>“Quero os avisos”</b> dentro do e-mail.</p>' +
-              '<p class="pequeno">Não chegou em alguns minutos? Veja a caixa de spam ou de promoções.</p></div>';
+            cad.innerHTML = j.enviado === false
+              ? '<div class="gr-ok" role="status"><h3>Pronto! Recebemos o seu cadastro.</h3>' +
+                '<p>O calendário vai para <b>' + esc(email) + '</b> em breve. Para receber também um aviso antes de cada etapa, toque em <b>“Quero os avisos”</b> dentro do e-mail.</p>' +
+                '<p class="pequeno">Se não aparecer na caixa de entrada, veja a de spam ou de promoções.</p></div>'
+              : '<div class="gr-ok" role="status"><h3>Pronto! Seu calendário está a caminho.</h3>' +
+                '<p>Mandamos as datas para <b>' + esc(email) + '</b>. Para receber também um aviso antes de cada etapa, toque em <b>“Quero os avisos”</b> dentro do e-mail.</p>' +
+                '<p class="pequeno">Não chegou em alguns minutos? Veja a caixa de spam ou de promoções.</p></div>';
             medir('cadastro_lembrete', { material: 'calendario_gestacao', pagina: location.pathname });
           } else {
             recado.textContent = (j && j.erro) || 'Não conseguimos enviar agora. Tente de novo em alguns minutos.';
