@@ -1,7 +1,9 @@
 # Calculadora gestacional e calendário da gestação (Itaguaí)
 
 Criada em 30/11/2026 para o Google Ad Grants de Itaguaí: é a página de destino da campanha de gravidez
-(`/calculadora-gestacional/`) e a forma de cadastro (lead) do nicho. **Ainda não publicada.**
+(`/calculadora-gestacional/`) e a forma de cadastro (lead) do nicho. **Publicada em 30/11/2026, às 17h59
+de Brasília** (ver "Publicação" no fim). **O envio de e-mail ainda não funciona:** o domínio
+`cruzvermelhaitaguai.org` não está verificado no Resend da filial, e os calendários ficam na fila até lá.
 
 ## O que a página faz
 
@@ -116,9 +118,38 @@ CVB_GRAVIDEZ_CONFIG=/tmp/config-gravidez.php php -S 127.0.0.1:8099 -t dist/itagu
 CVB_GRAVIDEZ_CONFIG=/tmp/config-gravidez.php php dist/itaguai/api/avisos.php
 ```
 
+## Publicação (30/11/2026)
+
+Pedido do responsável ("sim, pode publicar"), a partir de `c52d1df`, pela API de arquivos da Hostinger
+(conta u448697994, credenciais temporárias de envio, não guardadas):
+
+1. Antes: os 18 arquivos que mudariam foram comparados com o ar. Os 10 que já existiam estavam iguais ao
+   Git em `ed3a8cd`, a não ser pelas mudanças desta entrega.
+2. Enviados, nesta ordem: `api/.htaccess`, `api/lib/.htaccess`, `api/config-gravidez.php` (fora do Git),
+   `api/lib/gravidez.php`, `api/gravidez.php`, `api/avisos.php`, `assets/gravidez.css`,
+   `assets/gravidez.js`, `calculadora-gestacional/index.html`, `privacidade/index.html`, as outras 8
+   páginas (bloco de medição) e `sitemap.xml`. Cache limpo.
+3. Conferido no ar: `conferir_no_ar.py itaguai` com os 27 estáticos iguais (os 3 PHP não são servidos como
+   texto, de propósito); `api/config-gravidez.php`, `api/lib/`, `api/avisos.php` e as pastas respondendo
+   403; cadastro de teste com o endereço de teste do Resend (`delivered@resend.dev`) gravado e na fila
+   (`enviado: false`, domínio não verificado); cadastro sem aceite recusado; num navegador de 390 px, a
+   calculadora certa, o cadastro visível, sem rolagem lateral, sem erro e sem nenhum pedido à Meta.
+4. Cron de hora em hora (minuto 23), uid `aCjOawg3GZ`, com o PHP 8.3 da conta:
+   `/opt/alt/php83/usr/bin/php /home/u448697994/domains/cruzvermelhaitaguai.org/public_html/api/avisos.php`.
+
+Para desfazer: gerar a partir de `ed3a8cd` e reenviar as 10 páginas e o `sitemap.xml`; apagar
+`calculadora-gestacional/`, `assets/gravidez.*` e `api/` (os `.htaccess` só depois do resto); apagar o cron
+`aCjOawg3GZ`. O banco fica em `domains/cruzvermelhaitaguai.org/dados/`.
+
+Não testado: um e-mail real chegando (depende do domínio no Resend), o cron rodando no servidor e um
+celular de verdade.
+
 ## Pendências
 
-- Publicar (com OK do responsável), seguindo "Instalar no servidor".
+- **Verificar `cruzvermelhaitaguai.org` no Resend da filial** (resend.com/domains): adicionar o domínio e
+  pôr no DNS da Hostinger os registros que o Resend mostrar (DKIM em `resend._domainkey` e os de envio em
+  `send.`; não mexem no e-mail do Google). Verificado, o cron manda os calendários da fila na hora cheia
+  seguinte. A chave atual só envia: não lista nem cadastra domínio.
 - Ligar a conta do Grants de Itaguaí no AdCopilot, criar a conversão do cadastro e a campanha.
 - Uma enfermeira ou obstetra revisar o texto e aparecer como revisora, com registro profissional: é o
   principal sinal de confiança das páginas que lideram o Google.
