@@ -1,8 +1,8 @@
 # Doação online por PIX (Únicopag)
 
-Criada em 01/12/2026, começando por Itaguaí: é o item 1 dos "Próximos passos" do README. **Pronta no
-repositório, não publicada.** Enquanto a chave da Únicopag da filial não estiver no servidor, a página
-`/doe/` continua mostrando só os outros caminhos (WhatsApp, e-mail, itens), sem formulário.
+Criada em 01/12/2026, começando por Itaguaí: é o item 1 dos "Próximos passos" do README. **Publicada em
+Itaguaí em 01/12/2026, desligada:** falta colar a chave da Únicopag da filial no servidor (ver "Publicação").
+Enquanto isso, a página `/doe/` mostra só os outros caminhos (WhatsApp, e-mail, itens), sem formulário.
 
 ## Como funciona
 
@@ -96,6 +96,27 @@ recusas (CPF inválido, valor fora dos limites, sem aceite, outra origem), PIX n
 aberto, aviso da Únicopag, agradecimento, os dois e-mails, recarregar com `?t=`, os eventos `begin_checkout` e
 `purchase`, e a página desligada (sem token) mostrando só o WhatsApp. **Não testado:** a API real da Únicopag
 e um PIX pago de verdade.
+
+## Publicação em Itaguaí (01/12/2026)
+
+Pedido do responsável ("sim, pode publicar"), a partir de `4518e83`, pela API de arquivos da Hostinger
+(credenciais temporárias, não guardadas). Antes, o ar foi comparado com o build: mudavam só `doe/index.html`,
+`privacidade/index.html` e `sitemap.xml` (cópias guardadas), e havia 8 arquivos novos.
+
+1. Enviados: `doe/api/.htaccess`, `doe/api/lib/.htaccess`, `doe/api/config-doacao.php` (fora do Git, com
+   `unicopag_token` vazio e a chave do Resend lida de `api/config-gravidez.php`), `doe/api/lib/filial.php`,
+   `doe/api/lib/doacao.php`, `doe/api/doacao.php`, `doe/api/webhook.php`, `assets/doacao.css`,
+   `assets/doacao.js`, `doe/index.html`, `privacidade/index.html`, `sitemap.xml`. Cache limpo.
+2. Conferido no ar: a configuração, as pastas `doe/api/` e `doe/api/lib/` e os arquivos da `lib/` respondem
+   403; `?acao=info` diz `ativa: false`; `?t=` com um token inexistente responde "Doação não encontrada" (a
+   configuração carrega e o banco foi criado); `conferir_no_ar.py itaguai` com os estáticos iguais (os PHP não
+   são servidos como texto); num navegador de 390 px, `/doe/` mostra o WhatsApp, sem o formulário nem as
+   perguntas do PIX, sem rolagem lateral e sem erro; a política tem a seção `#doacao`.
+
+**Para ligar:** no gerenciador de arquivos do hPanel, abrir
+`domains/cruzvermelhaitaguai.org/public_html/doe/api/config-doacao.php`, colar o Token de Integração API entre
+as aspas de `'unicopag_token' => ''` e salvar. Depois, um PIX de teste de R$ 5 (passo 3 de "Instalar no
+servidor").
 
 ## Para desfazer
 
