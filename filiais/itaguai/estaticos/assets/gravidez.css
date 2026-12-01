@@ -41,6 +41,7 @@
 .gr-dpp { font-size: 1.15rem; margin: 0 0 .2rem; }
 .gr-dpp b { color: var(--vermelho-escuro); }
 .gr-faltam { margin: 0 0 1rem; color: var(--suave); }
+.gr-tamanho { margin: -.4rem 0 1rem; padding: 10px 14px; background: var(--fundo-suave); border-radius: 12px; }
 .gr-barra { height: 14px; background: var(--fundo-suave); border: 1px solid var(--linha); border-radius: 999px; overflow: hidden; }
 .gr-barra span { display: block; height: 100%; background: var(--vermelho); border-radius: 999px; }
 .gr-barra-legenda { display: flex; justify-content: space-between; font-size: .85rem; color: var(--suave); margin-top: 4px; }
@@ -99,3 +100,6 @@
   .gr-cartao { border-color: #000; }
   .gr-linha li { break-inside: avoid; }
 }
+
+/* Âncoras dos anúncios (#sintomas, #pre-natal…): o título não fica atrás do cabeçalho fixo. */
+.gr-conteudo [id], .gr-topo [id] { scroll-margin-top: 96px; }

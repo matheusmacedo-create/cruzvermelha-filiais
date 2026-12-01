@@ -48,6 +48,18 @@
     if (s <= 31) return 7; if (s <= 35) return 8; return 9;
   }
   function trimestre(s) { return s <= 13 ? 1 : s <= 27 ? 2 : 3; }
+  // Tamanho do bebê só nas fases que a Caderneta da Gestante descreve (fora delas, nada é mostrado).
+  function tamanho(s) {
+    if (s <= 4) return 'um grão de arroz';
+    if (s >= 12 && s <= 13) return 'um limão';
+    if (s >= 14 && s <= 16) return 'uma laranja';
+    if (s >= 17 && s <= 18) return 'uma manga';
+    if (s >= 20 && s <= 24) return 'um mamão pequeno';
+    if (s >= 25 && s <= 32) return 'um abacaxi';
+    if (s >= 33 && s <= 36) return 'um melão';
+    if (s >= 37 && s <= 42) return 'uma melancia';
+    return '';
+  }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   // Medição: só com a estatística aceita no aviso de cookies (window.cvbiMedicao vem do <head>).
@@ -143,6 +155,7 @@
         '<ul class="gr-chips"><li>' + mes(s) + 'º mês</li><li>' + trimestre(s) + 'º trimestre</li></ul>' +
         '<p class="gr-dpp">Data provável do parto: <b>' + esc(fmt(dpp)) + '</b></p>' +
         '<p class="gr-faltam">' + esc(textoFaltam) + '</p>' +
+        (tamanho(s) ? '<p class="gr-tamanho">Nesta fase, o bebê tem mais ou menos o tamanho de <b>' + esc(tamanho(s)) + '</b>. <a href="#tamanho-do-bebe">Ver mês a mês</a></p>' : '') +
         '<div class="gr-barra" role="img" aria-label="' + Math.min(100, Math.round(ig / 280 * 100)) + '% das 40 semanas"><span style="width:' + Math.min(100, ig / 280 * 100).toFixed(1) + '%"></span></div>' +
         '<div class="gr-barra-legenda"><span>Início</span><span>40 semanas</span></div>' +
         alerta +
