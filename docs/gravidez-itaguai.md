@@ -153,4 +153,4 @@ celular de verdade.
 - Ligar a conta do Grants de Itaguaí no AdCopilot, criar a conversão do cadastro e a campanha.
 - Uma enfermeira ou obstetra revisar o texto e aparecer como revisora, com registro profissional: é o
   principal sinal de confiança das páginas que lideram o Google.
-- Trocar a chave do Resend que passou pelo chat em 30/11/2026, depois de instalada.
+- Chaves do Resend: as duas que passaram pelo chat (30/11 e 01/12/2026) ficam em uso, por decisão do responsável em 01/12/2026. A do servidor só envia e-mail.
