@@ -1,7 +1,7 @@
 {
   "slug": "itaguai",
   "dominio": "cruzvermelhaitaguai.org",
-  "atualizado_em": "2026-11-30",
+  "atualizado_em": "2026-12-01",
   "filial": {
     "_fonte": "Comprovante de Inscrição e de Situação Cadastral no CNPJ, emitido pela Receita Federal em 23/06/2026",
     "nome": "Cruz Vermelha Brasileira – Filial do Município de Itaguaí",
@@ -92,15 +92,15 @@
       "caminho": "/doe/",
       "arquivo": "doe.html",
       "titulo": "Doe – Cruz Vermelha Itaguaí",
-      "descricao": "Como doar para a filial de Itaguaí da Cruz Vermelha Brasileira, sempre em nome do CNPJ da filial.",
+      "descricao": "Doe para a Cruz Vermelha Brasileira em Itaguaí por PIX, em nome do CNPJ da filial, com comprovante por e-mail. Também recebemos itens e parcerias.",
       "foto_social": "saveiro",
-      "topo": {
-        "foto": "saveiro",
-        "eyebrow": "Doe",
-        "titulo": "Sua doação fica em Itaguaí",
-        "texto": "Cada contribuição ajuda a filial a manter o trabalho humanitário na cidade."
-      },
-      "complementos": true
+      "complementos": true,
+      "css": [
+        "/assets/doacao.css"
+      ],
+      "js": [
+        "/assets/doacao.js"
+      ]
     },
     {
       "caminho": "/principios-fundamentais/",
@@ -168,5 +168,9 @@
       "complementos": true,
       "noindex": true
     }
-  ]
+  ],
+  "doacao": {
+    "minimo": 500,
+    "maximo": 500000
+  }
 }

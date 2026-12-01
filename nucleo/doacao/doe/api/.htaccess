@@ -1,0 +1,5 @@
+Options -Indexes
+# A configuração (chave da Únicopag) nunca responde pela web.
+<FilesMatch "^config.*\.php$">
+  Require all denied
+</FilesMatch>

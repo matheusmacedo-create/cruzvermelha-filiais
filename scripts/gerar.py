@@ -37,6 +37,10 @@ Chaves opcionais de cada página no filial.json, além de caminho, arquivo, titu
   "sem_pixel": true       a página não carrega o Pixel da Meta (páginas de saúde: a Meta trata o
                           endereço visitado como dado de saúde)
 
+Doação online (opcional): com "doacao" no filial.json, nucleo/doacao/ é copiado para o site (a página
+/doe/ com PIX pela Únicopag e a API em /doe/api/) e o gerador grava doe/api/lib/filial.php com os dados
+públicos da filial. A chave da Únicopag fica só no servidor (doe/api/config-doacao.php).
+
 Marcação desconhecida, campo que falta ou foto que não existe derrubam a geração.
 """
 from __future__ import annotations
@@ -351,10 +355,28 @@ class Filial:
         return Path(destino), doc
 
     def versao_estatico(self, caminho: str) -> str:
-        arquivo = self.pasta / "estaticos" / caminho.lstrip("/")
-        if not arquivo.is_file():
-            raise ErroDeGeracao(f'{caminho} não existe em filiais/{self.slug}/estaticos/')
-        return versao(arquivo)
+        for raiz in [self.pasta / "estaticos"] + ([NUCLEO / "doacao"] if self.dados.get("doacao") else []):
+            arquivo = raiz / caminho.lstrip("/")
+            if arquivo.is_file():
+                return versao(arquivo)
+        raise ErroDeGeracao(f'{caminho} não existe em filiais/{self.slug}/estaticos/ nem em nucleo/doacao/')
+
+    def doacao_php(self) -> str:
+        """Dados públicos da filial para a API de doação (nada secreto)."""
+        d = {"slug": self.slug, "nome": self.f["nome"], "curto": self.f["curto"], "cnpj": self.f["cnpj"], "email": self.f["email"],
+             "site": self.origem, "whatsapp": self.f.get("whatsapp", ""), **self.dados["doacao"]}
+        def php(v):  # literal PHP: texto em aspas simples (sem interpolação de $), números e listas
+            if isinstance(v, str):
+                return "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
+            if isinstance(v, bool):
+                return "true" if v else "false"
+            if isinstance(v, (int, float)):
+                return str(v)
+            if isinstance(v, list):
+                return "[" + ", ".join(php(x) for x in v) + "]"
+            raise ErroDeGeracao(f"doacao: valor que não vira PHP: {v!r}")
+        linhas = ",\n".join(f"    {php(k)} => {php(v)}" for k, v in d.items())
+        return "<?php\n// Gerado por scripts/gerar.py a partir de filiais/" + self.slug + "/filial.json. Não edite.\nreturn [\n" + linhas + ",\n];\n"
 
     def sitemap(self) -> str:
         data = self.dados["atualizado_em"]
@@ -376,6 +398,9 @@ def gerar(slug: str) -> Path:
         shutil.rmtree(destino)
     shutil.copytree(NUCLEO / "estaticos", destino)
     shutil.copytree(filial.pasta / "estaticos", destino, dirs_exist_ok=True)
+    if filial.dados.get("doacao"):
+        shutil.copytree(NUCLEO / "doacao", destino, dirs_exist_ok=True)
+        (destino / "doe" / "api" / "lib" / "filial.php").write_text(filial.doacao_php(), encoding="utf-8")
     (destino / "assets").mkdir(exist_ok=True)
     for nome in ("site.css", "site.js"):
         shutil.copy2(NUCLEO / "assets" / nome, destino / "assets" / nome)

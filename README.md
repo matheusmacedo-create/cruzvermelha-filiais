@@ -79,7 +79,9 @@ arquivos do hPanel ou API de arquivos) e rodar `conferir_no_ar.py`. Os PNG apare
 0. Calculadora gestacional de Itaguaí (`/calculadora-gestacional/`), com cadastro e avisos por e-mail:
    **publicada em 30/11/2026**; falta verificar o domínio no Resend para os e-mails saírem. Como funciona,
    como foi publicada e como desfazer: `docs/gravidez-itaguai.md`.
-1. Núcleo de doação pela Únicopag (`/doe/`), começando por Itaguaí, com banco próprio por filial.
+1. Núcleo de doação pela Únicopag (`/doe/`), começando por Itaguaí, com banco próprio por filial: **PIX pronto
+   no repositório (01/12/2026), não publicado**; falta a conta da Únicopag da filial. Ver `docs/doacao-online.md`.
+   Cartão fica para depois (exige conformidade PCI DSS).
 2. Painel do diretor de cada filial.
 3. Lista de conferência para filial nova (CNPJ ativo, domínio no nome da filial, conta Únicopag,
    e-mail, cadastro no Google para ONGs).

@@ -1,14 +1,92 @@
 
+<section class="dc-topo">
+  <div class="wrap">
+    <p class="eyebrow">Doe</p>
+    <h1>Doe para a Cruz Vermelha em Itaguaí</h1>
+    <p class="dc-sub">A sua doação vai para a conta da filial, CNPJ {{f cnpj}}, e ajuda a manter o trabalho humanitário da Cruz Vermelha Brasileira na cidade.</p>
+
+    <div class="dc-cartao" id="dc-cartao">
+      <p id="dc-carregando" class="pequeno">Carregando…</p>
+
+      <form id="dc-form" novalidate hidden>
+        <fieldset>
+          <legend>Quanto você quer doar?</legend>
+          <div class="dc-valores">
+            <label><input type="radio" name="valor" value="2000"><span>R$ 20</span></label>
+            <label><input type="radio" name="valor" value="5000" checked><span>R$ 50</span></label>
+            <label><input type="radio" name="valor" value="10000"><span>R$ 100</span></label>
+            <label><input type="radio" name="valor" value="20000"><span>R$ 200</span></label>
+            <label><input type="radio" name="valor" value="outro"><span>Outro</span></label>
+          </div>
+          <div class="dc-outro dc-campo" hidden>
+            <label for="dc-outro">Outro valor, em reais</label>
+            <input type="text" id="dc-outro" name="outro" inputmode="decimal" placeholder="Ex.: 35,00" autocomplete="off">
+          </div>
+        </fieldset>
+        <div class="dc-campo">
+          <label for="dc-nome">Nome completo</label>
+          <input type="text" id="dc-nome" name="nome" autocomplete="name" required>
+        </div>
+        <div class="dc-campo">
+          <label for="dc-email">E-mail, para receber o comprovante</label>
+          <input type="email" id="dc-email" name="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="dc-duplo">
+          <div class="dc-campo">
+            <label for="dc-cpf">CPF</label>
+            <input type="text" id="dc-cpf" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+          </div>
+          <div class="dc-campo">
+            <label for="dc-tel">Celular</label>
+            <input type="tel" id="dc-tel" name="telefone" inputmode="tel" autocomplete="tel-national" placeholder="(21) 99999-9999" required>
+          </div>
+        </div>
+        <div class="dc-isca" aria-hidden="true">
+          <label for="dc-site">Não preencha este campo</label>
+          <input type="text" id="dc-site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+        <label class="dc-aceite">
+          <input type="checkbox" name="aceite" required>
+          <span>Li o <a href="/privacidade/#doacao">aviso de privacidade</a>: meus dados servem para gerar o PIX e enviar o comprovante.</span>
+        </label>
+        <button type="submit" class="botao botao-vermelho">Gerar PIX</button>
+        <p class="dc-erro" id="dc-erro" role="alert"></p>
+        <p class="dc-seguro">{{icone cadeado}} <span>Pagamento por PIX, processado pela Únicopag e repassado à filial. O comprovante chega por e-mail.</span></p>
+      </form>
+
+      <div id="dc-pix" class="dc-pix" hidden></div>
+
+      <div id="dc-offline" hidden>
+        <h2>Doação em dinheiro</h2>
+        <p>Para doar em dinheiro, peça os dados oficiais pelo WhatsApp, pelo telefone ou pelo e-mail da filial. A conta é sempre em nome da filial, CNPJ {{f cnpj}}.</p>
+        <a class="botao botao-vermelho" href="{{whatsapp_link}}?text=Ol%C3%A1!%20Quero%20fazer%20uma%20doa%C3%A7%C3%A3o%20para%20a%20Cruz%20Vermelha%20Itagua%C3%AD." rel="noopener" target="_blank">Falar pelo WhatsApp</a>
+      </div>
+      <noscript><p>Para doar em dinheiro, peça os dados oficiais pelo WhatsApp {{f whatsapp}}, pelo telefone {{tels ou}} ou pelo e-mail {{f email}}.</p></noscript>
+    </div>
+  </div>
+</section>
+
 <section class="secao">
   <div class="wrap grade-3">
     <article class="cartao">{{icone mochila}}<h2>Doação de itens</h2><p>Água potável, alimentos não perecíveis, itens de higiene e limpeza, fraldas, roupas e calçados em bom estado, cobertores e itens para bebês. Antes de levar, fale com a gente: a equipe diz onde e quando entregar.</p></article>
-    <article class="cartao">{{icone mao}}<h2>Doação em dinheiro</h2><p>Peça os dados oficiais pelo telefone, pelo WhatsApp ou pelo e-mail da filial. A conta é sempre em nome da filial, CNPJ {{f cnpj}}.</p></article>
+    <article class="cartao">{{icone mao}}<h2>Doação em dinheiro</h2><p>Sempre em nome da filial, CNPJ {{f cnpj}}, nunca de pessoa física ou de terceiros.</p></article>
     <article class="cartao">{{icone predio}}<h2>Empresas e parceiros</h2><p>Logística, divulgação, insumos, espaço, tecnologia ou serviços. Conte o que a sua organização gostaria de fazer.</p></article>
   </div>
   <div class="wrap aviso">
     <p><b>Doe com cuidado.</b> Itens limpos, dentro da validade e em embalagens fechadas. Medicamentos e alimentos perecíveis só com orientação prévia da equipe.</p>
-    <p><b>Atenção a golpes.</b> A filial só informa dados de doação pelos canais desta página, e a conta é sempre em nome da filial, CNPJ {{f cnpj}}, nunca de pessoa física ou de terceiros. Se receber um pedido de doação por outro número ou perfil, confirme antes pelo telefone {{tels ou}} ou pelo WhatsApp <a href="{{whatsapp_link}}" rel="noopener" target="_blank">{{f whatsapp}}</a>.</p>
-    <a class="botao botao-vermelho" href="{{whatsapp_link}}?text=Ol%C3%A1!%20Quero%20fazer%20uma%20doa%C3%A7%C3%A3o%20para%20a%20Cruz%20Vermelha%20Itagua%C3%AD." rel="noopener" target="_blank">Combinar a doação pelo WhatsApp</a>
-    <p>Ou combine a entrega de itens por e-mail: <a href="mailto:{{f email}}?subject=Quero%20doar%20para%20a%20Cruz%20Vermelha%20Itagua%C3%AD&amp;body=Nome:%0D%0ATelefone:%0D%0AItens:%0D%0AQuantidade%20aproximada:%0D%0AMelhor%20dia%20e%20hor%C3%A1rio%20para%20entrega:%0D%0A">{{f email}}</a>.</p>
+    <p><b>Atenção a golpes.</b> A filial só recebe doação em dinheiro em nome dela, CNPJ {{f cnpj}}, nunca em conta de pessoa física ou de terceiros. Se receber um pedido de doação por outro número ou perfil, confirme antes pelo telefone {{tels ou}} ou pelo WhatsApp <a href="{{whatsapp_link}}" rel="noopener" target="_blank">{{f whatsapp}}</a>.</p>
+    <a class="botao botao-vermelho" href="{{whatsapp_link}}?text=Ol%C3%A1!%20Quero%20doar%20itens%20para%20a%20Cruz%20Vermelha%20Itagua%C3%AD." rel="noopener" target="_blank">Combinar a doação de itens</a>
+    <p>Ou combine por e-mail: <a href="mailto:{{f email}}?subject=Quero%20doar%20para%20a%20Cruz%20Vermelha%20Itagua%C3%AD&amp;body=Nome:%0D%0ATelefone:%0D%0AItens:%0D%0AQuantidade%20aproximada:%0D%0AMelhor%20dia%20e%20hor%C3%A1rio%20para%20entrega:%0D%0A">{{f email}}</a>.</p>
+  </div>
+</section>
+
+<section class="secao secao-suave" data-dc-online hidden>
+  <div class="wrap texto dc-faq">
+    <h2 id="perguntas">Perguntas frequentes</h2>
+    <details><summary>A doação é segura? Quem processa o pagamento?</summary><p>O PIX é gerado pela Únicopag, empresa de pagamentos que processa a doação e repassa o valor à filial. Por isso, o nome que aparece no seu banco pode ser o dela. A filial nunca pede doação em conta de pessoa física.</p></details>
+    <details><summary>Recebo comprovante?</summary><p>Sim. Assim que o PIX é confirmado, o comprovante chega no seu e-mail, com o valor, a data e o CNPJ da filial.</p></details>
+    <details><summary>Por que pedem CPF e celular?</summary><p>A empresa de pagamento exige nome, e-mail, CPF e celular para gerar o PIX. Usamos esses dados só para a doação e o comprovante, como explica a <a href="/privacidade/#doacao">política de privacidade</a>.</p></details>
+    <details><summary>Posso doar itens em vez de dinheiro?</summary><p>Pode. Fale com a filial antes de levar: a equipe diz onde e quando entregar.</p></details>
+    <details><summary>A doação dá direito a alguma coisa?</summary><p>Não. A doação é voluntária e não dá direito a produto ou serviço.</p></details>
   </div>
 </section>
