@@ -1,7 +1,7 @@
 {
   "slug": "itaguai",
   "dominio": "cruzvermelhaitaguai.org",
-  "atualizado_em": "2026-12-01",
+  "atualizado_em": "2026-12-02",
   "filial": {
     "_fonte": "Comprovante de Inscrição e de Situação Cadastral no CNPJ, emitido pela Receita Federal em 23/06/2026",
     "nome": "Cruz Vermelha Brasileira – Filial do Município de Itaguaí",
@@ -40,6 +40,10 @@
       "rotulo": "Quem somos"
     },
     {
+      "href": "/gravidez/",
+      "rotulo": "Gravidez"
+    },
+    {
       "href": "/voluntariado/",
       "rotulo": "Voluntariado"
     },
@@ -58,7 +62,10 @@
       "arquivo": "inicio.html",
       "titulo": "Cruz Vermelha Brasileira – Itaguaí",
       "descricao": "Cruz Vermelha Brasileira em Itaguaí (RJ): associação sem fins lucrativos que atua para prevenir e aliviar o sofrimento humano. Seja voluntário ou doe.",
-      "complementos": true
+      "complementos": true,
+      "css": [
+        "/assets/guia.css"
+      ]
     },
     {
       "caminho": "/quem-somos/",
@@ -131,19 +138,279 @@
       "complementos": true
     },
     {
+      "caminho": "/gravidez/",
+      "arquivo": "gravidez.html",
+      "titulo": "Guia da gravidez: do primeiro sintoma à amamentação – Cruz Vermelha Itaguaí",
+      "descricao": "Guia gratuito da gravidez, com base no Ministério da Saúde: sintomas, pré-natal no SUS, semanas e meses, sinais de alerta, direitos, trabalho de parto e amamentação.",
+      "foto_social": "topo-gravidez",
+      "trilha_rotulo": "Gravidez",
+      "compartilhar": "Guia gratuito da gravidez da Cruz Vermelha, com base no Ministério da Saúde:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true,
+      "trilha": []
+    },
+    {
+      "caminho": "/gravidez/sintomas-de-gravidez/",
+      "arquivo": "gravidez-sintomas.html",
+      "titulo": "Sintomas de gravidez: primeiros sinais e quando fazer o teste – Cruz Vermelha Itaguaí",
+      "descricao": "Os primeiros sintomas de gravidez, quando fazer o teste de farmácia ou o teste rápido gratuito na UBS e o que fazer depois do positivo.",
+      "foto_social": "teste",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Sintomas de gravidez",
+        "texto": "Os primeiros sinais, o teste e o que fazer depois do positivo."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Sintomas de gravidez",
+      "compartilhar": "Sintomas de gravidez e quando fazer o teste:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
+      "caminho": "/gravidez/pre-natal/",
+      "arquivo": "gravidez-pre-natal.html",
+      "titulo": "Pré-natal no SUS: consultas, exames e vacinas – Cruz Vermelha Itaguaí",
+      "descricao": "Como funciona o pré-natal no SUS: quando começar, quantas consultas, os exames de cada trimestre e as vacinas da gestação (dTpa, VSR, gripe e covid-19).",
+      "foto_social": "prenatal",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Pré-natal no SUS",
+        "texto": "Consultas, exames de cada trimestre e vacinas, passo a passo."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Pré-natal no SUS",
+      "compartilhar": "Pré-natal no SUS, passo a passo: consultas, exames e vacinas:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
+      "caminho": "/gravidez/semana-a-semana/",
+      "arquivo": "gravidez-semana-a-semana.html",
+      "titulo": "Gravidez semana a semana: meses, trimestres e tamanho do bebê – Cruz Vermelha Itaguaí",
+      "descricao": "Quantas semanas tem cada mês de gravidez, o que muda em cada trimestre e o tamanho do bebê, pela Caderneta Brasileira da Gestante.",
+      "foto_social": "ultrassom",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Semana a semana",
+        "texto": "Meses, trimestres e o tamanho do bebê, do arroz à melancia."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Semana a semana",
+      "compartilhar": "Gravidez semana a semana, com a tabela de meses e o tamanho do bebê:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
+      "caminho": "/gravidez/sinais-de-alerta/",
+      "arquivo": "gravidez-sinais-de-alerta.html",
+      "titulo": "Sinais de alerta na gravidez: quando procurar atendimento – Cruz Vermelha Itaguaí",
+      "descricao": "Os sinais de alerta na gravidez que pedem atendimento imediato, a pressão alta da gestação, pré-eclâmpsia, diabetes gestacional e infecção urinária.",
+      "foto_social": "pressao",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Sinais de alerta",
+        "texto": "Quando não esperar a próxima consulta, e para onde ir."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Sinais de alerta",
+      "compartilhar": "Sinais de alerta na gravidez: quando procurar atendimento:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
+      "caminho": "/gravidez/cuidados-no-dia-a-dia/",
+      "arquivo": "gravidez-cuidados.html",
+      "titulo": "Cuidados na gravidez: alimentação, atividade física e bem-estar – Cruz Vermelha Itaguaí",
+      "descricao": "Alimentação na gravidez, como aliviar o enjoo, atividade física, sexo, saúde da boca e emoções, com as recomendações do Ministério da Saúde.",
+      "foto_social": "gestante",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Cuidados no dia a dia",
+        "texto": "Alimentação, enjoo, atividade física e bem-estar."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Cuidados no dia a dia",
+      "compartilhar": "Cuidados no dia a dia da gravidez: alimentação, atividade física e bem-estar:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
+      "caminho": "/gravidez/direitos-da-gestante/",
+      "arquivo": "gravidez-direitos.html",
+      "titulo": "Direitos da gestante: SUS, parto, trabalho e benefícios – Cruz Vermelha Itaguaí",
+      "descricao": "Direitos da gestante com a lei de cada um: acompanhante, doula, plano de parto, estabilidade, licença-maternidade, escola e benefícios sociais.",
+      "foto_social": "acompanhante",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Direitos da gestante",
+        "texto": "Acompanhante, doula, plano de parto, trabalho e benefícios."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Direitos da gestante",
+      "compartilhar": "Direitos da gestante, com a lei de cada um:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
+      "caminho": "/gravidez/trabalho-de-parto/",
+      "arquivo": "gravidez-trabalho-de-parto.html",
+      "titulo": "Trabalho de parto: sinais, fases e quando ir para a maternidade – Cruz Vermelha Itaguaí",
+      "descricao": "Como reconhecer o trabalho de parto: contrações de treinamento, tampão, bolsa rompida, as fases, a hora de ir para a maternidade e a bolsa da maternidade.",
+      "foto_social": "maternidade",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Trabalho de parto",
+        "texto": "Os sinais, as fases e a hora de ir para a maternidade."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Trabalho de parto",
+      "compartilhar": "Trabalho de parto: os sinais e a hora de ir para a maternidade:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
+      "caminho": "/gravidez/pos-parto-e-amamentacao/",
+      "arquivo": "gravidez-pos-parto.html",
+      "titulo": "Pós-parto e amamentação: os primeiros dias com o bebê – Cruz Vermelha Itaguaí",
+      "descricao": "O que é normal depois do parto, os sinais de alerta da mãe e do bebê, as consultas do puerpério e como começar a amamentar, com apoio.",
+      "foto_social": "amamentacao",
+      "grupo": "gravidez",
+      "cartao": {
+        "titulo": "Pós-parto e amamentação",
+        "texto": "O corpo depois do parto, os sinais de alerta e a amamentação."
+      },
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Pós-parto e amamentação",
+      "compartilhar": "Pós-parto e amamentação: os primeiros dias com o bebê:",
+      "css": [
+        "/assets/gravidez.css",
+        "/assets/guia.css"
+      ],
+      "js": [
+        "/assets/guia.js"
+      ],
+      "sem_pixel": true,
+      "complementos": true
+    },
+    {
       "caminho": "/calculadora-gestacional/",
       "arquivo": "calculadora-gestacional.html",
       "titulo": "Calculadora gestacional: semanas de gravidez e data do parto – Cruz Vermelha Itaguaí",
       "descricao": "Calcule as semanas de gravidez, o mês, o trimestre e a data provável do parto. Veja as datas do pré-natal no SUS e receba um aviso antes de cada etapa.",
-      "foto_social": "centro50",
+      "foto_social": "ultrassom",
       "css": [
-        "/assets/gravidez.css"
+        "/assets/gravidez.css",
+        "/assets/guia.css"
       ],
       "js": [
         "/assets/gravidez.js"
       ],
       "sem_pixel": true,
-      "complementos": true
+      "complementos": true,
+      "trilha": [
+        [
+          "/gravidez/",
+          "Gravidez"
+        ]
+      ],
+      "trilha_rotulo": "Calculadora gestacional",
+      "compartilhar": "Calculadora gestacional gratuita: semanas, data provável do parto e as datas do pré-natal no SUS."
     },
     {
       "caminho": "/privacidade/",
@@ -156,7 +423,7 @@
       "caminho": "/creditos/",
       "arquivo": "creditos.html",
       "titulo": "Créditos das fotos – Cruz Vermelha Itaguaí",
-      "descricao": "Autoria e licença das fotos de Itaguaí usadas no site.",
+      "descricao": "Autoria e licença das fotos usadas no site da Cruz Vermelha Brasileira em Itaguaí.",
       "complementos": true
     },
     {

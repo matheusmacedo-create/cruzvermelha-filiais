@@ -30,12 +30,21 @@ Marcações dentro de paginas/*.html:
   {{mapa}} {{endereco}}   link do Google Maps e endereço numa linha
   {{whatsapp_link}}       https://wa.me/55… do campo "whatsapp" da filial
   {{chips}} {{principios}} {{creditos}}   blocos prontos do núcleo
+  {{trecho nome}}         o conteúdo de filiais/<slug>/paginas/_trechos/nome.html (com as marcações)
+  {{cartoes grupo [n]}}   cartões (foto, título, texto, link) das páginas do filial.json com "grupo":
+                          grupo, na ordem do arquivo; numa página do grupo, começa pela seguinte a ela
+                          (e não a repete); n limita a quantidade
+  {{compartilhar}}        botão "Enviar pelo WhatsApp" com o título e o endereço da página atual
 
 Chaves opcionais de cada página no filial.json, além de caminho, arquivo, titulo e descricao:
   "css": ["/assets/x.css"], "js": ["/assets/x.js"]   folhas e scripts só daquela página, tirados de
                           filiais/<slug>/estaticos/ e versionados pelo conteúdo (?v=…)
   "sem_pixel": true       a página não carrega o Pixel da Meta (páginas de saúde: a Meta trata o
                           endereço visitado como dado de saúde)
+  "grupo": "x", "cartao": {"titulo": …, "texto": …}   a página aparece nos {{cartoes x}}, com a foto
+                          de "foto_social"
+  "trilha": [["/x/", "X"]]   trilha de navegação (Início › X › página) no começo do <main> e em JSON-LD
+                          (BreadcrumbList); o estilo (.trilha) vem do CSS da própria página
 
 Doação online (opcional): com "doacao" no filial.json, nucleo/doacao/ é copiado para o site (a página
 /doe/ com PIX pela Únicopag e a API em /doe/api/) e o gerador grava doe/api/lib/filial.php com os dados
@@ -82,6 +91,9 @@ ICONES = {
     "conversa": '<path d="M4 19l1.6-4.2A7.5 7.5 0 1 1 9 18.4z"/>',
     "cadeado": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     "calendario": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "play": '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+    "livro": '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>',
+    "alerta": '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/>',
 }
 
 PRINCIPIOS = [
@@ -155,6 +167,41 @@ class Filial:
             for f in self.fotos.values()
         )
 
+    def cartoes(self, grupo: str, limite: int = 0) -> str:
+        atual = getattr(self, "pagina_atual", {}).get("caminho")
+        todas = [pg for pg in self.dados["paginas"] if pg.get("grupo") == grupo]
+        caminhos = [pg["caminho"] for pg in todas]
+        # Numa página do grupo, os cartões começam pela seguinte (um caminho de leitura) e dão a volta.
+        pgs = todas[caminhos.index(atual) + 1:] + todas[:caminhos.index(atual)] if atual in caminhos else todas
+        if not pgs:
+            raise ErroDeGeracao(f'nenhuma página no grupo "{grupo}"')
+        if limite:
+            pgs = pgs[:limite]
+        return "".join(
+            f'<article class="cartao-materia"><a href="{pg["caminho"]}">{self.foto(pg["foto_social"], "cartao-materia-img")}'
+            f'<span class="cartao-materia-texto"><b>{esc(pg["cartao"]["titulo"])}</b><span>{esc(pg["cartao"]["texto"])}</span></span></a></article>'
+            for pg in pgs
+        )
+
+    def compartilhar(self) -> str:
+        pg = getattr(self, "pagina_atual", None)
+        if not pg:
+            raise ErroDeGeracao("{{compartilhar}} fora de uma página")
+        texto = f'{pg.get("compartilhar", pg["titulo"])} {self.origem}{pg["caminho"]}'
+        return (f'<a class="botao botao-whatsapp" href="https://wa.me/?text={urllib.parse.quote(texto)}" rel="noopener" target="_blank">'
+                f'{icone("conversa")} Enviar pelo WhatsApp</a>')
+
+    def trilha(self, pg: dict) -> tuple[str, str]:
+        itens = [("/", "Início")] + [tuple(t) for t in pg["trilha"]] + [(pg["caminho"], pg.get("trilha_rotulo", pg["titulo"].split(" – ")[0]))]
+        visivel = " <span aria-hidden=\"true\">›</span> ".join(
+            f'<a href="{h}">{esc(r)}</a>' if i < len(itens) - 1 else f'<span aria-current="page">{esc(r)}</span>'
+            for i, (h, r) in enumerate(itens)
+        )
+        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": r, "item": self.origem + h} for i, (h, r) in enumerate(itens, 1)]}
+        return (f'<nav class="trilha" aria-label="Você está em"><div class="wrap">{visivel}</div></nav>\n',
+                f'\n  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>')
+
     # ------------------------------------------------------------------ marcações
     SEPARADORES = {"ponto": " · ", "ou": " ou ", "br": "<br>"}
 
@@ -188,6 +235,15 @@ class Filial:
                     return esc(self.endereco)
                 if nome in ("chips", "principios", "creditos") and not args:
                     return getattr(self, nome)()
+                if nome == "trecho" and len(args) == 1:
+                    arquivo = self.pasta / "paginas" / "_trechos" / f"{args[0]}.html"
+                    if not arquivo.is_file():
+                        raise ErroDeGeracao(f'{onde}: trecho "{args[0]}" não existe em paginas/_trechos/')
+                    return self.renderizar(arquivo.read_text(encoding="utf-8").rstrip("\n"), f"_trechos/{args[0]}.html")
+                if nome == "cartoes" and 1 <= len(args) <= 2:
+                    return self.cartoes(args[0], int(args[1]) if len(args) > 1 else 0)
+                if nome == "compartilhar" and not args:
+                    return self.compartilhar()
             except (KeyError, IndexError) as e:
                 raise ErroDeGeracao(f'{onde}: marcação "{m.group(0)}" sem valor ({e})') from None
             raise ErroDeGeracao(f'{onde}: marcação desconhecida "{m.group(0)}"')
@@ -305,9 +361,14 @@ class Filial:
         og = self.origem + "/assets/fotos/" + self.fotos[pg.get("foto_social", "hero")]["arquivo"]
         ld = json.dumps(self.organizacao(), ensure_ascii=False, separators=(",", ":"))
         miolo = (self.pasta / "paginas" / pg["arquivo"]).read_text(encoding="utf-8")
+        self.pagina_atual = pg
         corpo = self.renderizar(miolo, f'paginas/{pg["arquivo"]}').rstrip("\n")
         if pg.get("topo"):
             corpo = self.topo_de_pagina(pg["topo"]) + corpo
+        ld_trilha = ""
+        if pg.get("trilha") is not None:  # [] = logo abaixo do Início
+            nav, ld_trilha = self.trilha(pg)
+            corpo = nav + corpo
         if pg.get("noindex"):
             canonico, og_url = '  <meta name="robots" content="noindex">\n', ""
         else:
@@ -334,7 +395,7 @@ class Filial:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/site.css?v={versao_css}">{extra_css}
-  <script type="application/ld+json">{ld}</script>
+  <script type="application/ld+json">{ld}</script>{ld_trilha}
 {self.medicao_head(bool(pg.get("sem_pixel")))}</head>
 <body>
 {self.cabecalho(caminho)}

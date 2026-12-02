@@ -1,0 +1,11 @@
+<aside class="gm-calc" aria-labelledby="gm-calc-t">
+  <p class="gm-calc-titulo" id="gm-calc-t">De quantas semanas você está?</p>
+  <p>Diga o primeiro dia da sua última menstruação e veja as semanas, o mês, a data provável do parto e as datas do seu pré-natal no SUS.</p>
+  <form data-calc-rapida action="/calculadora-gestacional/" method="get" novalidate>
+    <label for="gm-dum">Primeiro dia da última menstruação</label>
+    <input type="date" id="gm-dum" autocomplete="off">
+    <button type="submit" class="botao botao-vermelho">Calcular</button>
+  </form>
+  <p class="gr-erro" role="alert"></p>
+  <p class="gr-privado">{{icone cadeado}} <span>A conta é feita no seu celular. Já fez ultrassom? Use a <a href="/calculadora-gestacional/">calculadora completa</a>.</span></p>
+</aside>

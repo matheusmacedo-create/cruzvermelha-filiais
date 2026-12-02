@@ -257,4 +257,21 @@
         });
     });
   }
+
+  // Veio da calculadora rápida de uma matéria (assets/guia.js): a data chega pelo sessionStorage deste
+  // navegador, é apagada na hora e a conta aparece sem a pessoa digitar de novo.
+  var rapida = null;
+  try { rapida = sessionStorage.getItem('cvbi_gr_dum'); sessionStorage.removeItem('cvbi_gr_dum'); } catch (e) { /* sem sessionStorage */ }
+  if (rapida && lerData(rapida) !== null) {
+    form.querySelector('input[name="metodo"][value="dum"]').checked = true;
+    trocarMetodo();
+    $('#gr-dum').value = rapida;
+    var r = calcularDum();
+    if (typeof r === 'string') { erro.textContent = r; $('#gr-dum').focus(); }
+    else {
+      mostrar(r);
+      setTimeout(function () { var c = $('#gr-cartao'); if (c) c.scrollIntoView({ block: 'start' }); }, 60);
+      medir('ferramenta_usada', { ferramenta: 'calculadora_gestacional', metodo: 'dum', origem: 'calculadora_rapida' });
+    }
+  }
 })();

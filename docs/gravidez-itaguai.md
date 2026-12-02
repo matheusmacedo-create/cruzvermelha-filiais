@@ -58,6 +58,49 @@ consentimento (a Meta trata o endereço visitado como dado de saúde). O Google 
 consentimento, recebe só os eventos `ferramenta_usada`, `agenda_salva` e `cadastro_lembrete`, sem datas
 nem e-mail.
 
+## Guia da gravidez (desde 02/12/2026)
+
+Em volta da calculadora há um guia com uma página de entrada e oito matérias, para o Google Ads ter uma
+página de destino por grupo de anúncios e para quem chega por uma dúvida (sintomas, vacinas, sinais de
+alerta) cair num texto sobre ela e seguir até a calculadora.
+
+| Endereço | Arquivo em `paginas/` | Grupo de anúncios que serve |
+| --- | --- | --- |
+| `/gravidez/` | `gravidez.html` | Marca e termos gerais ("gravidez", "gestação") |
+| `/gravidez/sintomas-de-gravidez/` | `gravidez-sintomas.html` | Sintomas, teste de gravidez |
+| `/gravidez/pre-natal/` | `gravidez-pre-natal.html` | Pré-natal, exames, vacinas da gestante |
+| `/gravidez/semana-a-semana/` | `gravidez-semana-a-semana.html` | Semanas e meses, trimestres, tamanho do bebê |
+| `/gravidez/sinais-de-alerta/` | `gravidez-sinais-de-alerta.html` | Sinais de alerta, pré-eclâmpsia, pressão alta |
+| `/gravidez/cuidados-no-dia-a-dia/` | `gravidez-cuidados.html` | Alimentação, enjoo, atividade física |
+| `/gravidez/direitos-da-gestante/` | `gravidez-direitos.html` | Direitos, plano de parto, licença-maternidade |
+| `/gravidez/trabalho-de-parto/` | `gravidez-trabalho-de-parto.html` | Trabalho de parto, bolsa da maternidade |
+| `/gravidez/pos-parto-e-amamentacao/` | `gravidez-pos-parto.html` | Pós-parto, amamentação |
+
+Como as peças se ligam:
+
+- **Calculadora rápida** (`_trechos/calc-rapida.html` e `assets/guia.js`): em cada matéria, a pessoa põe
+  o primeiro dia da última menstruação e vai para a calculadora já com o resultado e o cadastro na tela. A
+  data passa pelo `sessionStorage` do navegador (chave `cvbi_gr_dum`), é apagada assim que a calculadora a
+  lê e nunca vai no endereço, que chegaria ao servidor e ao Analytics.
+- **Atalhos**: trilha (Início › Gravidez › matéria, também em JSON-LD), "Continue lendo" com as três
+  matérias seguintes (`{{cartoes gravidez 3}}`, que dá a volta), "Leia a matéria completa" no fim de cada
+  seção da calculadora, faixa e cartões na home, "Gravidez" no menu.
+- **Enviar pelo WhatsApp** (`{{compartilhar}}`): link `wa.me` com o texto de `"compartilhar"` do
+  `filial.json` e o endereço da página.
+- **Vídeos oficiais** (Ministério da Saúde, Secretaria de Estado de Saúde do RJ, Secretaria Municipal de
+  Saúde do Rio e UNICEF Brasil): só um botão até o toque; depois, o player de `youtube-nocookie.com`.
+  Nada é pedido ao YouTube antes disso (conferido no navegador). Cada ID foi confirmado pelo oEmbed do
+  YouTube em 02/12/2026.
+- **Infográfico** (`_trechos/linha-pre-natal.html`): SVG próprio com as datas da Caderneta. Mudou uma
+  data do pré-natal, mude aqui também (além de `MARCOS` e `GR_MARCOS`).
+- Todas as páginas do guia têm `"sem_pixel": true` e carregam `gravidez.css`, `guia.css` e `guia.js`.
+  Medição (GA4, com consentimento): `calculadora_rapida` e `video_iniciado`, sem datas.
+
+O texto de cada matéria sai da Caderneta Brasileira da Gestante (2026) e, nos sintomas e na contagem das
+semanas, do Manual MSD; cada matéria lista as suas fontes. Matéria nova entra no `filial.json` com
+`"grupo": "gravidez"`, `"cartao"`, `"trilha"`, `"compartilhar"` e `"foto_social"`, na posição em que deve
+aparecer no caminho de leitura.
+
 ## Como funciona o cadastro
 
 1. A pessoa calcula, deixa o e-mail e marca o aceite. O servidor guarda e-mail, data provável do parto,

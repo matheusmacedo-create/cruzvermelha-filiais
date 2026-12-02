@@ -77,8 +77,9 @@ arquivos do hPanel ou API de arquivos) e rodar `conferir_no_ar.py`. Os PNG apare
 ## Próximos passos
 
 0. Calculadora gestacional de Itaguaí (`/calculadora-gestacional/`), com cadastro e avisos por e-mail:
-   **publicada em 30/11/2026**, com os e-mails saindo pelo Resend da filial (domínio verificado). Como funciona,
-   como foi publicada e como desfazer: `docs/gravidez-itaguai.md`.
+   **publicada em 30/11/2026**, com os e-mails saindo pelo Resend da filial (domínio verificado). Em volta dela,
+   o guia da gravidez (`/gravidez/` e oito matérias, com calculadora rápida, vídeos oficiais e atalhos na home).
+   Como funciona, como foi publicada e como desfazer: `docs/gravidez-itaguai.md`.
 1. Núcleo de doação pela Únicopag (`/doe/`), começando por Itaguaí, com banco próprio por filial: **PIX publicado
    em Itaguaí em 01/12/2026, desligado**; liga com a chave da conta da filial na Únicopag. Ver `docs/doacao-online.md`.
    Cartão fica para depois (exige conformidade PCI DSS).

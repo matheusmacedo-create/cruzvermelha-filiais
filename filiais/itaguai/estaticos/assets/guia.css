@@ -1,0 +1,150 @@
+/* Guia da gravidez (/gravidez/ e matérias), banners da home e trilha de navegação.
+   Celular primeiro, público de todas as idades: letra grande, alvos de 48 px, uma coisa de cada vez. */
+
+/* Trilha: Início › Gravidez › Matéria */
+.trilha { background: var(--fundo-suave); border-bottom: 1px solid var(--linha); font-size: .9rem; color: var(--suave); }
+.trilha .wrap { padding: 10px 0; overflow-wrap: anywhere; }
+.trilha a { color: var(--suave); font-weight: 600; }
+.trilha span[aria-hidden] { margin: 0 4px; }
+
+/* Topo da matéria: texto e foto lado a lado no computador; no celular, a foto vem logo depois do título. */
+.gm-topo { padding: 28px 0 32px; background: linear-gradient(180deg, #fff5f5 0%, #fff 100%); }
+.gm-topo-grade { display: grid; gap: 24px; align-items: center; }
+.gm-topo h1 { font-size: clamp(1.9rem, 6vw, 3.1rem); margin-bottom: .7rem; }
+.gm-linha-fina { font-size: 1.12rem; margin: 0 0 1rem; max-width: 640px; }
+.gm-meta { font-size: .9rem; color: var(--suave); margin: 0; }
+.gm-topo-foto { margin: 0; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); background: #fff; }
+.gm-topo-foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 900px) { .gm-topo-grade { grid-template-columns: 1.05fr 1fr; gap: 48px; } .gm-topo { padding: 48px 0 56px; } }
+
+/* Corpo da matéria */
+.gm-corpo { padding: 8px 0 48px; }
+.gm-corpo .texto { font-size: 1.06rem; }
+.gm-corpo .texto > h2 { margin-top: 2.6rem; scroll-margin-top: 96px; }
+.gm-corpo .texto h3 { margin-top: 1.6rem; }
+.gm-corpo [id] { scroll-margin-top: 96px; }
+.gm-corpo li { margin-bottom: .45rem; }
+.gm-abertura { font-size: 1.18rem; line-height: 1.6; }
+.gm-abertura::first-letter { font-size: 3.1em; float: left; line-height: .9; font-weight: 800; color: var(--vermelho); margin: .05em .1em 0 0; }
+
+/* "Em poucas palavras" */
+.gm-resumo { margin: 1.6rem 0; padding: 20px 22px; border-radius: var(--raio); background: #fff; border: 1px solid var(--linha); border-left: 6px solid var(--vermelho); box-shadow: var(--sombra); }
+.gm-resumo h2 { font-size: 1.15rem !important; margin: 0 0 .6rem !important; text-transform: uppercase; letter-spacing: .08em; color: var(--vermelho-escuro); }
+.gm-resumo ul { margin: 0; padding-left: 1.2rem; }
+
+/* Índice da matéria */
+.gm-indice { margin: 1.2rem 0 0; padding: 16px 20px; border-radius: var(--raio); background: var(--fundo-suave); }
+.gm-indice b { display: block; margin-bottom: .4rem; }
+.gm-indice ol { margin: 0; padding-left: 1.3rem; }
+.gm-indice li { margin-bottom: .35rem; }
+
+/* Calculadora rápida: leva a data para a calculadora completa (pelo navegador, sem sair do aparelho). */
+.gm-calc { margin: 2rem 0; padding: 22px; border-radius: var(--raio); background: #fff5f5; border: 2px solid #f3c7c7; }
+.gm-calc h2, .gm-calc .gm-calc-titulo { font-size: 1.35rem !important; margin: 0 0 .4rem !important; color: var(--preto); font-weight: 800; }
+.gm-calc p { margin: 0 0 1rem; }
+.gm-calc label { display: block; font-weight: 600; margin-bottom: .35rem; }
+.gm-calc input[type="date"] { display: block; width: 100%; box-sizing: border-box; min-height: 52px; padding: 10px 14px; font: inherit; font-size: 1.1rem; color: var(--texto); background: #fff; border: 2px solid #b8c1cf; border-radius: 12px; margin-bottom: 12px; }
+.gm-calc input:focus { outline: 3px solid rgba(204, 0, 0, .35); border-color: var(--vermelho); }
+.gm-calc .botao { width: 100%; min-height: 54px; font-size: 1.08rem; border: 0; cursor: pointer; font-family: inherit; }
+.gm-calc .pequeno { margin: .8rem 0 0; }
+.gm-calc .gr-privado { margin: .8rem 0 0; }
+@media (min-width: 640px) { .gm-calc form { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; } .gm-calc input[type="date"] { margin: 0; } .gm-calc label { grid-column: 1 / -1; margin: 0; } .gm-calc .botao { width: auto; } }
+
+/* Foto no meio do texto */
+.gm-figura { margin: 1.8rem 0; border-radius: var(--raio); overflow: hidden; background: #fff; box-shadow: var(--sombra); }
+.gm-figura img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* Vídeo: só carrega do YouTube depois do toque (nada do Google antes disso). */
+.gm-video { margin: 1.8rem 0; }
+.gm-video-botao { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; padding: 20px; border: 0; border-radius: var(--raio); cursor: pointer; font: inherit; color: #fff; text-align: center;
+  background: radial-gradient(circle at 30% 20%, #3a1212 0%, var(--preto) 70%); box-shadow: var(--sombra); }
+.gm-video-botao .icone { width: 72px; height: 72px; color: #fff; stroke-width: 1.4; }
+.gm-video-botao b { display: block; font-size: clamp(1.05rem, 3.6vw, 1.35rem); margin-top: .6rem; max-width: 560px; }
+.gm-video-botao span { display: block; font-size: .9rem; opacity: .85; margin-top: .3rem; }
+.gm-video-botao:hover .icone, .gm-video-botao:focus-visible .icone { color: #ffb3b3; }
+.gm-video-botao:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 4px; }
+.gm-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--raio); background: #000; }
+.gm-video figcaption { padding: 8px 2px 0; }
+
+/* Infográfico (SVG próprio) */
+.gm-info { margin: 1.8rem 0; padding: 16px; border-radius: var(--raio); background: #fff; border: 1px solid var(--linha); box-shadow: var(--sombra); }
+.gm-info svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+.gm-info figcaption { padding: 10px 2px 0; }
+
+/* Destaques */
+.gm-cuidado { margin: 1.4rem 0; padding: 16px 18px; border-radius: 12px; background: #fff8e6; border: 1px solid #f1d48a; }
+.gm-cuidado p:last-child, .gm-cuidado ul:last-child { margin-bottom: 0; }
+.gm-carta { margin: 2.4rem 0 1rem; padding: 26px 24px; border-radius: var(--raio); background: var(--preto); color: #e9edf3; }
+.gm-carta h2 { color: #fff; margin-top: 0 !important; font-size: 1.45rem !important; }
+.gm-carta p { margin: 0 0 .9rem; }
+.gm-carta a { color: #fff; }
+.gm-carta .gm-assinatura { margin: 1.2rem 0 0; font-weight: 700; color: #fff; }
+.gm-citacao { margin: 1.2rem 0; padding: 2px 0 2px 18px; border-left: 4px solid var(--vermelho); background: none; font-size: 1.12rem; font-weight: 500; font-style: italic; color: #fff; }
+.gm-citacao cite { display: block; font-style: normal; font-weight: 400; font-size: .88rem; color: #c3cad6; margin-top: .5rem; }
+.gm-citacao cite a { color: #fff; }
+
+/* Lista para marcar (bolsa da maternidade): funciona sem JavaScript; nada é guardado. */
+.gm-marcar { list-style: none; padding: 0; margin: 1rem 0; }
+.gm-marcar li { margin: 0; border-bottom: 1px solid var(--linha); }
+.gm-marcar label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px; cursor: pointer; min-height: 48px; }
+.gm-marcar input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--vermelho); }
+.gm-marcar input:checked + span { text-decoration: line-through; color: var(--suave); }
+
+/* Compartilhar */
+.botao-whatsapp { background: #1b7f3b; color: #fff; gap: 8px; }
+.botao-whatsapp:hover { background: #145f2c; color: #fff; }
+.botao-whatsapp .icone { color: #fff; }
+.gm-compartilhar { margin: 2rem 0; padding: 20px 22px; border-radius: var(--raio); background: #effaf2; border: 1px solid #bfe3c9; }
+.gm-compartilhar p { margin: 0 0 .9rem; font-weight: 600; }
+
+/* Cartões das matérias (hub, home, fim das matérias) */
+.cartoes-materias { display: grid; gap: 16px; margin-top: 24px; }
+@media (min-width: 640px) { .cartoes-materias { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .cartoes-materias { grid-template-columns: repeat(3, 1fr); gap: 20px; } .cartoes-materias.quatro { grid-template-columns: repeat(4, 1fr); } }
+.cartao-materia a { display: flex; flex-direction: column; height: 100%; color: var(--texto); text-decoration: none; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); transition: transform .15s; }
+.cartao-materia a:hover { transform: translateY(-2px); color: var(--texto); }
+.cartao-materia a:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+.cartao-materia-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.cartao-materia-texto { display: block; padding: 16px 18px 20px; }
+.cartao-materia-texto b { display: block; font-size: 1.15rem; line-height: 1.25; color: var(--preto); margin-bottom: .35rem; }
+.cartao-materia-texto span { display: block; color: var(--suave); font-size: .98rem; }
+.cartao-materia-texto b::after { content: " →"; color: var(--vermelho); }
+
+/* Hub /gravidez/ */
+.gh-topo { position: relative; min-height: 460px; display: grid; align-items: end; color: #fff; overflow: hidden; background: var(--preto); }
+.gh-topo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gh-topo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .85) 0%, rgba(0, 0, 0, .5) 55%, rgba(0, 0, 0, .15) 100%); }
+.gh-topo-texto { position: relative; z-index: 1; padding: 120px 0 40px; }
+.gh-topo h1, .gh-topo .eyebrow { color: #fff; }
+.gh-topo h1 { font-size: clamp(2rem, 6.5vw, 3.4rem); }
+.gh-topo p { font-size: 1.12rem; max-width: 640px; }
+.gh-credito { position: relative; z-index: 1; margin: 0; padding: 0 0 10px; font-size: .78rem; }
+.gh-credito a { color: rgba(255, 255, 255, .8); }
+.gh-atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.gh-atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linha); background: #fff; color: var(--texto); font-weight: 600; text-decoration: none; }
+.gh-atalhos a:hover { border-color: var(--vermelho); color: var(--vermelho); }
+.gh-emergencia { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding: 18px 22px; border-radius: var(--raio); background: var(--preto); color: #fff; }
+.gh-emergencia p { margin: 0; font-weight: 600; }
+.gh-emergencia .botao { background: #fff; color: var(--vermelho-escuro); }
+
+/* Home: faixa da gravidez logo depois do topo */
+.faixa-gravidez { background: #fff5f5; border-bottom: 1px solid #f3c7c7; }
+.faixa-gravidez-grade { display: grid; gap: 16px; align-items: center; padding: 24px 0; }
+.faixa-gravidez-grade .icone { width: 40px; height: 40px; }
+.faixa-gravidez h2 { font-size: clamp(1.3rem, 4.4vw, 1.7rem); margin: 0 0 .3rem; }
+.faixa-gravidez p { margin: 0; }
+.faixa-gravidez .acoes { margin-top: 0; }
+@media (min-width: 900px) { .faixa-gravidez-grade { grid-template-columns: auto 1fr auto; gap: 24px; } }
+@media (max-width: 899px) { .faixa-gravidez .acoes .botao { flex: 1 1 100%; } }
+
+/* Bloco "Leia a matéria completa" dentro da calculadora */
+.gm-leia { margin: 1rem 0 0; font-weight: 700; }
+
+/* Tamanho do bebê: bolas do tamanho relativo de cada fruta */
+.gm-frutas { list-style: none; padding: 0; margin: 1.2rem 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 640px) { .gm-frutas { grid-template-columns: repeat(4, 1fr); } }
+.gm-frutas li { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 14px 8px; border: 1px solid var(--linha); border-radius: 12px; background: #fff; margin: 0; }
+.gm-bola { display: block; width: var(--d); height: var(--d); border-radius: 50%; background: var(--c); margin: 0 0 8px; box-shadow: inset -6px -6px 0 rgba(0, 0, 0, .08); }
+.gm-frutas b { font-size: .95rem; line-height: 1.25; }
+.gm-frutas li > span:last-child { color: var(--suave); font-size: .92rem; }
+.faixa-gravidez .botao-branco, .secao-suave .acoes .botao-branco { border-color: var(--vermelho); }
