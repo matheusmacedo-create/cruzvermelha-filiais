@@ -2,8 +2,8 @@
 
 Criada em 30/11/2026 para o Google Ad Grants de Itaguaí: é a página de destino da campanha de gravidez
 (`/calculadora-gestacional/`) e a forma de cadastro (lead) do nicho. **Publicada em 30/11/2026, às 17h59
-de Brasília** (ver "Publicação" no fim). **O envio de e-mail ainda não funciona:** o domínio
-`cruzvermelhaitaguai.org` não está verificado no Resend da filial, e os calendários ficam na fila até lá.
+de Brasília** (ver "Publicação" no fim). O domínio `cruzvermelhaitaguai.org` está verificado no Resend da
+filial desde 30/11/2026, e os e-mails saem.
 
 ## O que a página faz
 
@@ -141,15 +141,19 @@ Para desfazer: gerar a partir de `ed3a8cd` e reenviar as 10 páginas e o `sitema
 `calculadora-gestacional/`, `assets/gravidez.*` e `api/` (os `.htaccess` só depois do resto); apagar o cron
 `aCjOawg3GZ`. O banco fica em `domains/cruzvermelhaitaguai.org/dados/`.
 
-Não testado: um e-mail real chegando (depende do domínio no Resend), o cron rodando no servidor e um
-celular de verdade.
+Não testado: um e-mail chegando na caixa de uma pessoa da equipe e um celular de verdade.
+
+Conferido de novo em 02/12/2026, a partir de `e80ab72`: os 42 arquivos do build estão no ar com o mesmo
+tamanho, os 7 PHP com o mesmo conteúdo (lidos pela API de arquivos, sem abrir as configurações); a
+página tem todas as seções (sintomas, pré-natal, sinais de alerta, semanas e meses, trimestres, tamanho do
+bebê, como a conta é feita, direitos, perguntas) e a data de 1º/12; o `sitemap.xml` lista a calculadora;
+`config-gravidez.php`, `lib/` e `avisos.php` respondem 403; o cron rodou às 13h23 (UTC) sem fila nem
+falha; num navegador de 390 px, sem rolagem lateral, sem erro e sem pedido à Meta mesmo com tudo aceito.
 
 ## Pendências
 
-- **Verificar `cruzvermelhaitaguai.org` no Resend da filial** (resend.com/domains): adicionar o domínio e
-  pôr no DNS da Hostinger os registros que o Resend mostrar (DKIM em `resend._domainkey` e os de envio em
-  `send.`; não mexem no e-mail do Google). Verificado, o cron manda os calendários da fila na hora cheia
-  seguinte. A chave atual só envia: não lista nem cadastra domínio.
+- Mandar um cadastro com o e-mail de alguém da equipe e conferir que o calendário chega (e não cai no
+  spam), o "Quero os avisos" e o "cancelar e apagar".
 - Ligar a conta do Grants de Itaguaí no AdCopilot, criar a conversão do cadastro e a campanha.
 - Uma enfermeira ou obstetra revisar o texto e aparecer como revisora, com registro profissional: é o
   principal sinal de confiança das páginas que lideram o Google.
