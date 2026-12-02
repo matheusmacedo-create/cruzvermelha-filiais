@@ -1,0 +1,1413 @@
+{
+ "conta": "Google Ad Grants da Cruz Vermelha Brasileira – Filial de Itaguaí (a confirmar pelo nome da conta)",
+ "campanha": {
+  "nome": "Grants — Gravidez (Brasil)",
+  "tipo": "Pesquisa",
+  "status_inicial": "PAUSADA",
+  "orcamento_diario_usd": 329,
+  "lance": "Maximizar cliques, teto de US$ 2 por clique (regra do Ad Grants)",
+  "locais": [
+   "Brasil (2076), presença"
+  ],
+  "idioma": "Português (1014)",
+  "parceiros_de_pesquisa": false,
+  "rede_de_display": false
+ },
+ "grupos": [
+  {
+   "nome": "Calculadora gestacional",
+   "url": "https://cruzvermelhaitaguai.org/calculadora-gestacional/",
+   "caminho": [
+    "calculadora",
+    "gestacional"
+   ],
+   "palavras": [
+    {
+     "texto": "calcular semanas de gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "calcular idade gestacional",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "calcular data provável do parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "calcular data do parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "de quantas semanas estou",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "calculadora gestacional",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "calculadora de gravidez",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "idade gestacional",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "data provável do parto",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "calcular semanas de gravidez",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Calculadora Gestacional",
+      "Semanas de Gravidez e Parto",
+      "Calcule a Data do Parto",
+      "Grátis e Sem Cadastro",
+      "Datas do Pré-Natal no SUS",
+      "Cruz Vermelha Brasileira",
+      "Mês e Trimestre na Hora",
+      "Pela Última Menstruação",
+      "Ou Pelo Ultrassom",
+      "Receba o Calendário Grátis",
+      "Conta Feita no Seu Celular",
+      "Com Base no Ministério"
+     ],
+     "descricoes": [
+      "Descubra com quantas semanas está, o mês, o trimestre e a data provável do parto.",
+      "Veja as datas do seu pré-natal no SUS e receba o calendário grátis no seu e-mail.",
+      "Calculadora da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "Nada do que você digita na calculadora sai do seu celular. Grátis para calcular."
+     ]
+    },
+    {
+     "titulos": [
+      "Idade Gestacional na Hora",
+      "De Quantas Semanas Estou?",
+      "Data Provável do Parto",
+      "Calculadora da Gravidez",
+      "Ultrassom, DUM ou Concepção",
+      "Calendário do Pré-Natal",
+      "Cruz Vermelha Brasileira",
+      "Grátis, Rápida e Segura",
+      "Aviso Antes de Cada Etapa",
+      "Ultrassom, dTpa e Glicose"
+     ],
+     "descricoes": [
+      "Calcule pela última menstruação, pelo ultrassom, pela data do parto ou pela concepção.",
+      "Receba no e-mail as datas do ultrassom, da vacina dTpa, do teste da glicose e da VSR.",
+      "Ferramenta gratuita da Cruz Vermelha Brasileira, com fontes do Ministério da Saúde.",
+      "Veja também a tabela de meses, os trimestres e o tamanho do bebê."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Tabela gestacional e semana a semana",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/semana-a-semana/",
+   "caminho": [
+    "gravidez",
+    "semanas"
+   ],
+   "palavras": [
+    {
+     "texto": "tabela gestacional",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "semanas de gravidez em meses",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "semanas de gestação em meses",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "tabela de semanas e meses de gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "gravidez semana a semana",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "trimestres da gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "tamanho do bebê semana a semana",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "tabela gestacional",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "semanas de gravidez em meses",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "trimestres da gravidez",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Tabela Gestacional",
+      "Semanas de Gravidez em Meses",
+      "Gravidez Semana a Semana",
+      "Tabela da Caderneta do SUS",
+      "Trimestres da Gravidez",
+      "Tamanho do Bebê na Gestação",
+      "Do Grão de Arroz à Melancia",
+      "Cruz Vermelha Brasileira",
+      "Calcule Suas Semanas Grátis",
+      "Guia Gratuito da Gravidez"
+     ],
+     "descricoes": [
+      "A tabela de semanas, meses e trimestres da Caderneta Brasileira da Gestante, de graça.",
+      "Veja o que muda em cada trimestre e o tamanho do bebê, fase a fase.",
+      "Calcule com quantas semanas está e veja as datas do seu pré-natal no SUS.",
+      "Guia da Cruz Vermelha Brasileira, com fontes oficiais do Ministério da Saúde."
+     ]
+    },
+    {
+     "titulos": [
+      "Quantos Meses São Suas Semanas",
+      "Tabela de Meses da Gestação",
+      "1º, 2º e 3º Trimestre",
+      "Como Contar as Semanas",
+      "O Bebê Fase a Fase",
+      "Tabela Oficial do SUS",
+      "Guia da Cruz Vermelha",
+      "Informação Gratuita",
+      "Calculadora Gestacional",
+      "Datas do Pré-Natal"
+     ],
+     "descricoes": [
+      "Entenda a conta das semanas, quantas semanas tem cada mês e quando começa cada trimestre.",
+      "Do grão de arroz à melancia: o tamanho e o desenvolvimento do bebê em cada fase.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "Use a calculadora e receba o calendário do seu pré-natal no e-mail."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Sintomas de gravidez",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/sintomas-de-gravidez/",
+   "caminho": [
+    "gravidez",
+    "sintomas"
+   ],
+   "palavras": [
+    {
+     "texto": "primeiros sintomas de gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "primeiros sinais de gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "sintomas de gravidez nos primeiros dias",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "quando fazer teste de gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "quando fazer o teste de gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "sintomas de gravidez",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "primeiros sintomas de gravidez",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "sinais de gravidez",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Sintomas de Gravidez",
+      "Primeiros Sinais de Gravidez",
+      "Quando Fazer o Teste",
+      "Teste Rápido Grátis na UBS",
+      "Deu Positivo? Veja o Próximo",
+      "Guia da Cruz Vermelha",
+      "Com Fontes Oficiais",
+      "Comece o Pré-Natal Cedo",
+      "Calcule Suas Semanas",
+      "Informação Clara e Gratuita"
+     ],
+     "descricoes": [
+      "Atraso, enjoo, seios sensíveis: os primeiros sinais e quando fazer o teste de gravidez.",
+      "O teste rápido de gravidez é gratuito na UBS. Veja o que fazer depois do positivo.",
+      "Guia gratuito da Cruz Vermelha Brasileira, com base no Ministério da Saúde.",
+      "Descubra de quantas semanas você está e receba as datas do pré-natal no e-mail."
+     ]
+    },
+    {
+     "titulos": [
+      "Será Que Estou Grávida?",
+      "Atraso, Enjoo e Cansaço",
+      "Teste de Farmácia ou da UBS",
+      "O Que Fazer Após o Positivo",
+      "Pré-Natal Até a 12ª Semana",
+      "Cruz Vermelha Brasileira",
+      "Sintomas Mais Comuns",
+      "Guia Gratuito da Gravidez",
+      "Vídeo do Ministério da Saúde",
+      "Sem Venda de Produtos"
+     ],
+     "descricoes": [
+      "Os sintomas mais comuns do começo da gravidez e por que só o teste confirma.",
+      "Quando o teste de farmácia pode errar e quando repetir. O teste rápido do SUS é grátis.",
+      "Deu positivo? O passo a passo para começar o pré-natal no SUS, de graça.",
+      "Conteúdo da Cruz Vermelha Brasileira com fontes oficiais. Informação, não venda."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Pré-natal no SUS",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/pre-natal/",
+   "caminho": [
+    "gravidez",
+    "pre-natal"
+   ],
+   "palavras": [
+    {
+     "texto": "pré natal sus",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "consultas pré natal",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "consultas de pré natal",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "exames do pré natal",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "exames de pré natal",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "quantas consultas de pré natal",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "quando começar o pré natal",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "pré natal",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "exames pré natal",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "pré natal sus",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Pré-Natal no SUS",
+      "Consultas, Exames e Vacinas",
+      "Exames de Cada Trimestre",
+      "Quantas Consultas Fazer",
+      "Quando Começar o Pré-Natal",
+      "Gratuito na UBS",
+      "Passo a Passo Completo",
+      "Guia da Cruz Vermelha",
+      "Calendário do Pré-Natal",
+      "Fonte: Caderneta da Gestante"
+     ],
+     "descricoes": [
+      "Quando começar, quantas consultas fazer e os exames de cada trimestre, passo a passo.",
+      "O pré-natal no SUS é gratuito. Veja o que acontece em cada consulta e o que levar.",
+      "Guia gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante 2026.",
+      "Calcule suas semanas e receba o calendário do seu pré-natal no e-mail, de graça."
+     ]
+    },
+    {
+     "titulos": [
+      "Mínimo de 7 Consultas",
+      "Exames do 1º ao 3º Trimestre",
+      "Ultrassom, Glicose e Testes",
+      "Pré-Natal Gratuito no SUS",
+      "Dentista Também Faz Parte",
+      "Pré-Natal de Alto Risco",
+      "Cruz Vermelha Brasileira",
+      "Informação com Fonte",
+      "Infográfico do Pré-Natal",
+      "Comece Até a 12ª Semana"
+     ],
+     "descricoes": [
+      "A lista de exames de cada trimestre e para que serve cada um, com base no SUS.",
+      "Consulta todo mês até 28 semanas, a cada 15 dias até 36 e toda semana depois.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com vídeo da Secretaria de Saúde do RJ.",
+      "Receba no e-mail um aviso antes de cada etapa do seu pré-natal."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Vacinas da gestante",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/pre-natal/",
+   "caminho": [
+    "gravidez",
+    "vacinas"
+   ],
+   "palavras": [
+    {
+     "texto": "vacina dtpa gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "vacina dtpa na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "vacina vsr gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "vacina bronquiolite gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "vacina da bronquiolite na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "vacinas na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "vacinas da gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "quais vacinas a gestante deve tomar",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "vacina dtpa gestante",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "vacina bronquiolite gestante",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Vacinas na Gravidez",
+      "dTpa a Partir da 20ª Semana",
+      "VSR a Partir da 28ª Semana",
+      "Vacina Contra Bronquiolite",
+      "Gratuitas no SUS",
+      "Gripe e Covid na Gestação",
+      "Calendário de Vacinas",
+      "Proteja Você e o Bebê",
+      "Guia da Cruz Vermelha",
+      "Com Base no Ministério"
+     ],
+     "descricoes": [
+      "dTpa a partir da 20ª semana, VSR a partir da 28ª, gripe e covid: quando tomar cada uma.",
+      "As vacinas da gestação são gratuitas no SUS e protegem o bebê nos primeiros meses.",
+      "Guia da Cruz Vermelha Brasileira com base na Caderneta da Gestante do Ministério.",
+      "Calcule suas semanas e receba um aviso antes da dTpa e da vacina contra o VSR."
+     ]
+    },
+    {
+     "titulos": [
+      "Vacina dTpa na Gestação",
+      "Vacina da Bronquiolite",
+      "Quando Tomar Cada Vacina",
+      "Repita a dTpa Toda Gestação",
+      "Vacinas Grátis na UBS",
+      "Proteção Que Passa ao Bebê",
+      "Cruz Vermelha Brasileira",
+      "Vídeo do Ministério",
+      "Hepatite B, Gripe e Covid",
+      "Informação Gratuita"
+     ],
+     "descricoes": [
+      "A dTpa deve ser repetida em toda gestação, mesmo que você já tenha tomado antes.",
+      "A vacina contra o VSR protege o bebê contra bronquiolite e pneumonia nos primeiros meses.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com fontes oficiais do SUS.",
+      "Use a calculadora e saiba a data certa de cada vacina da sua gestação."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Sinais de alerta na gravidez",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/sinais-de-alerta/",
+   "caminho": [
+    "gravidez",
+    "alerta"
+   ],
+   "palavras": [
+    {
+     "texto": "sinais de alerta na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "sintomas de pré eclâmpsia",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "pré eclâmpsia sintomas",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "pressão alta na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "pressão alta na gestação",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "sintomas de diabetes gestacional",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "infecção urinária na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "pré eclâmpsia",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "diabetes gestacional",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "sangramento na gravidez",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Sinais de Alerta na Gravidez",
+      "Quando Procurar Atendimento",
+      "Pré-Eclâmpsia: Os Sinais",
+      "Pressão Alta na Gestação",
+      "Diabetes Gestacional",
+      "Infecção Urinária na Gravidez",
+      "Sangramento? Procure Ajuda",
+      "Em Emergência, Ligue 192",
+      "Guia da Cruz Vermelha",
+      "Fonte: Ministério da Saúde"
+     ],
+     "descricoes": [
+      "A lista oficial de sinais que pedem atendimento imediato na gravidez, e para onde ir.",
+      "Pressão alta, pré-eclâmpsia, diabetes gestacional e infecção urinária explicadas.",
+      "Guia gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "Na dúvida, procure atendimento. Em emergência, ligue para o SAMU no 192."
+     ]
+    },
+    {
+     "titulos": [
+      "O Que Não Pode Esperar",
+      "Pressão 14 por 9 ou Mais",
+      "Dor de Cabeça Forte?",
+      "Bebê Mexendo Menos?",
+      "Pré-Eclâmpsia e Eclâmpsia",
+      "Para Onde Ir na Urgência",
+      "Cruz Vermelha Brasileira",
+      "Informação Que Protege",
+      "Lista Oficial do SUS",
+      "Vídeo da Saúde do RJ"
+     ],
+     "descricoes": [
+      "Sangramento, dor forte, febre, visão turva, inchaço de repente: procure atendimento.",
+      "A pressão alta da gravidez pode não dar sintomas. Entenda os valores e os riscos.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com fontes oficiais do Ministério.",
+      "Saiba qual é a sua maternidade de referência antes de precisar dela."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Cuidados no dia a dia",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/cuidados-no-dia-a-dia/",
+   "caminho": [
+    "gravidez",
+    "cuidados"
+   ],
+   "palavras": [
+    {
+     "texto": "enjoo na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "o que comer na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "alimentação na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "alimentação da gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "exercícios para grávidas",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "atividade física na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "exercício na gravidez",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "enjoo na gravidez",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Alimentação na Gravidez",
+      "Como Aliviar o Enjoo",
+      "O Que Comer na Gestação",
+      "Exercícios na Gravidez",
+      "30 a 60 Minutos por Dia",
+      "Dicas do Ministério da Saúde",
+      "Sem Dieta Difícil",
+      "Guia da Cruz Vermelha",
+      "Gratuito e com Fontes",
+      "Cuidados no Dia a Dia"
+     ],
+     "descricoes": [
+      "O que comer e evitar, como aliviar o enjoo e quanto se exercitar, dentro da sua realidade.",
+      "Recomendações do Ministério da Saúde para a gestação, em linguagem simples.",
+      "Guia gratuito da Cruz Vermelha Brasileira para viver a gravidez com mais segurança.",
+      "Calcule suas semanas e receba as datas do pré-natal no seu e-mail, de graça."
+     ]
+    },
+    {
+     "titulos": [
+      "Enjoo na Gravidez Tem Alívio",
+      "Comida de Verdade na Gestação",
+      "Pequenas Trocas no Dia a Dia",
+      "Atividade Física Segura",
+      "Água, Higiene e Alimentos",
+      "Ganho de Peso na Gestação",
+      "Cruz Vermelha Brasileira",
+      "Informação Gratuita",
+      "Saúde da Boca na Gravidez",
+      "Emoções na Gestação"
+     ],
+     "descricoes": [
+      "Pequenas refeições, alimentos leves e goles pequenos ajudam no enjoo. Veja mais dicas.",
+      "Arroz, feijão, frutas e menos ultraprocessados: alimentação possível e saudável.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "Exercício na gravidez: quanto fazer, quais escolher e quando não fazer."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Direitos da gestante",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/direitos-da-gestante/",
+   "caminho": [
+    "gravidez",
+    "direitos"
+   ],
+   "palavras": [
+    {
+     "texto": "direitos da gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "direitos da grávida",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "lei do acompanhante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "acompanhante no parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "estabilidade gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "estabilidade da gestante",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "lei da doula",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "licença maternidade",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "direitos da gestante",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "estabilidade gestante",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Direitos da Gestante",
+      "Lei do Acompanhante",
+      "Estabilidade da Gestante",
+      "Licença-Maternidade: 120 Dias",
+      "Doula no Parto É Direito",
+      "Com a Lei de Cada Direito",
+      "Trabalho, SUS e Benefícios",
+      "Guia da Cruz Vermelha",
+      "Informação Gratuita",
+      "Atendimento Sem Racismo"
+     ],
+     "descricoes": [
+      "Acompanhante, doula, estabilidade, licença-maternidade e benefícios, com a lei de cada um.",
+      "Saiba o que você pode pedir no pré-natal, no parto e no trabalho. Informação gratuita.",
+      "Guia da Cruz Vermelha Brasileira com base na Caderneta da Gestante 2026.",
+      "Você não pode ser demitida sem justa causa da gravidez até 5 meses após o parto."
+     ]
+    },
+    {
+     "titulos": [
+      "Seus Direitos na Gravidez",
+      "Acompanhante no Parto",
+      "Estabilidade Até 5 Meses",
+      "Pausa Para Amamentar",
+      "Bolsa Família Para Gestante",
+      "Prioridade e Benefícios",
+      "Cruz Vermelha Brasileira",
+      "Doula e Acompanhante Juntos",
+      "Direitos na Escola",
+      "Onde Tirar Dúvidas"
+     ],
+     "descricoes": [
+      "O acompanhante pode estar nas consultas, no parto e no pós-parto. A doula também.",
+      "Licença-maternidade, pausas para amamentar e estabilidade: o que diz a lei.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com a base legal de cada direito.",
+      "Benefícios do Bolsa Família para gestantes e onde pedir: procure o Cras."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Plano de parto",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/direitos-da-gestante/",
+   "caminho": [
+    "gravidez",
+    "plano-de-parto"
+   ],
+   "palavras": [
+    {
+     "texto": "plano de parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "modelo de plano de parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "como fazer plano de parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "como fazer o plano de parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "plano de parto sus",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "plano de parto",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Plano de Parto",
+      "Como Fazer o Seu",
+      "O Que Colocar no Plano",
+      "Modelo na Caderneta do SUS",
+      "Acompanhante e Doula",
+      "Alívio da Dor e Posições",
+      "Guia da Cruz Vermelha",
+      "Informação Gratuita",
+      "Seus Direitos no Parto",
+      "Vídeo do UNICEF Brasil"
+     ],
+     "descricoes": [
+      "O que é o plano de parto, o que anotar nele e como conversar com a equipe de saúde.",
+      "Acompanhante, doula, posições e alívio da dor: suas escolhas no parto, por escrito.",
+      "Guia gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "A Caderneta da Gestante traz um modelo completo. Veja como preencher o seu."
+     ]
+    },
+    {
+     "titulos": [
+      "Plano de Parto Passo a Passo",
+      "Suas Escolhas Por Escrito",
+      "Não É Contrato: Pode Mudar",
+      "Leve à Maternidade",
+      "Pele a Pele e Hora Dourada",
+      "Cruz Vermelha Brasileira",
+      "Converse no Pré-Natal",
+      "Informação com Fonte",
+      "Parto Respeitoso",
+      "Direitos da Gestante"
+     ],
+     "descricoes": [
+      "Quem acompanha, como quer o ambiente, as posições e os cuidados com o bebê.",
+      "O plano de parto pode ser revisto a qualquer momento e é conversado com a equipe.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com fontes oficiais.",
+      "Veja também o que não deve ser feito no parto, segundo a Caderneta da Gestante."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Trabalho de parto",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/trabalho-de-parto/",
+   "caminho": [
+    "gravidez",
+    "parto"
+   ],
+   "palavras": [
+    {
+     "texto": "sinais de trabalho de parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "trabalho de parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "contração de treinamento",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "contrações de treinamento",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "saída do tampão mucoso",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "quando ir para a maternidade",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "fases do trabalho de parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "bolsa estourou",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "tampão mucoso",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "contração de treinamento",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "sinais de trabalho de parto",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Sinais de Trabalho de Parto",
+      "Quando Ir à Maternidade",
+      "Contração de Treinamento",
+      "Tampão Mucoso: O Que É",
+      "A Bolsa Estourou?",
+      "Fases do Trabalho de Parto",
+      "Contrações a Cada 2 ou 3 Min",
+      "Guia da Cruz Vermelha",
+      "Fonte: Ministério da Saúde",
+      "Lista da Bolsa Maternidade"
+     ],
+     "descricoes": [
+      "Contrações de treinamento, tampão e bolsa rompida: como reconhecer cada sinal.",
+      "Saiba a hora de ir para a maternidade e o que fazer em casa antes disso.",
+      "Guia gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "Inclui a lista da bolsa da maternidade para marcar no celular."
+     ]
+    },
+    {
+     "titulos": [
+      "É Hora de Ir Para o Parto?",
+      "Pródromos ou Trabalho Ativo",
+      "Tampão Saiu: E Agora?",
+      "Líquido Verde ou Amarelo",
+      "Movimento Alivia a Dor",
+      "Hora Dourada com o Bebê",
+      "Cruz Vermelha Brasileira",
+      "Informação Gratuita",
+      "As Fases, Uma a Uma",
+      "Vídeo do UNICEF Brasil"
+     ],
+     "descricoes": [
+      "Contrações fortes e regulares, a cada 2 ou 3 minutos: a hora de ir para a maternidade.",
+      "A bolsa rompeu? Repare na cor do líquido e procure o serviço de saúde.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com fontes oficiais do SUS.",
+      "Antes de 37 semanas, contrações ou perda de líquido pedem atendimento na hora."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Bolsa da maternidade",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/trabalho-de-parto/",
+   "caminho": [
+    "maternidade",
+    "lista"
+   ],
+   "palavras": [
+    {
+     "texto": "o que levar na bolsa da maternidade",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "o que levar na mala da maternidade",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "lista da bolsa da maternidade",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "lista mala maternidade",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "documentos para levar na maternidade",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "o que levar para a maternidade",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "o que levar na mala da maternidade",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Bolsa da Maternidade: Lista",
+      "O Que Levar na Maternidade",
+      "Lista Para Marcar no Celular",
+      "Documentos e Itens do Bebê",
+      "Da Caderneta da Gestante",
+      "Guia da Cruz Vermelha",
+      "Só o Essencial",
+      "Grátis e Sem Cadastro",
+      "Quando Ir à Maternidade",
+      "Prepare-se com Calma"
+     ],
+     "descricoes": [
+      "Documentos, roupas e itens do bebê: a lista da Caderneta da Gestante para marcar.",
+      "Bebês não precisam de muitos produtos. Veja o essencial e os combinados com a família.",
+      "Guia gratuito da Cruz Vermelha Brasileira. Inclui os sinais de que o parto chegou.",
+      "Saiba também a hora de ir para a maternidade e as fases do trabalho de parto."
+     ]
+    },
+    {
+     "titulos": [
+      "Mala da Maternidade",
+      "Lista Oficial do SUS",
+      "Não Esqueça os Documentos",
+      "Caderneta e Plano de Parto",
+      "Combinados com a Família",
+      "Cruz Vermelha Brasileira",
+      "Informação Gratuita",
+      "Sinais de Que É a Hora",
+      "Checklist da Maternidade",
+      "Itens do Bebê e da Mãe"
+     ],
+     "descricoes": [
+      "Identidade, CPF, Caderneta da Gestante e plano de parto: o que não pode faltar.",
+      "Quem acompanha, quem fica com os filhos, o caminho até lá: os combinados de antes.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "Faltou enxoval? A UBS pode indicar redes de apoio da sua cidade."
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Pós-parto e amamentação",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/pos-parto-e-amamentacao/",
+   "caminho": [
+    "pos-parto",
+    "amamentacao"
+   ],
+   "palavras": [
+    {
+     "texto": "pega correta amamentação",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "pega correta para amamentar",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "como amamentar",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "dor ao amamentar",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "cuidados pós parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "resguardo pós parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "sangramento pós parto",
+     "tipo": "PHRASE"
+    },
+    {
+     "texto": "pega correta amamentação",
+     "tipo": "EXACT"
+    },
+    {
+     "texto": "pós parto",
+     "tipo": "EXACT"
+    }
+   ],
+   "anuncios": [
+    {
+     "titulos": [
+      "Pós-Parto e Amamentação",
+      "Pega Correta: Veja o Vídeo",
+      "Dor ao Amamentar Tem Ajuda",
+      "Alerta no Pós-Parto",
+      "Consultas Após o Parto",
+      "Sangramento Pós-Parto",
+      "Guia da Cruz Vermelha",
+      "Fonte: Ministério da Saúde",
+      "Primeiros Dias com o Bebê",
+      "Informação Gratuita"
+     ],
+     "descricoes": [
+      "O que é normal no corpo, os sinais de alerta da mãe e do bebê e as consultas do SUS.",
+      "Como começar a amamentar, a pega correta e onde pedir ajuda se doer.",
+      "Guia gratuito da Cruz Vermelha Brasileira, com base na Caderneta da Gestante.",
+      "Vídeos oficiais do Ministério da Saúde e da Prefeitura do Rio sobre amamentação."
+     ]
+    },
+    {
+     "titulos": [
+      "Amamentação no Começo",
+      "Pega e Posição do Bebê",
+      "Mama Dura ou Rachada?",
+      "Resguardo: O Que É Normal",
+      "Sinais de Alerta no Bebê",
+      "Rede de Apoio no Pós-Parto",
+      "Cruz Vermelha Brasileira",
+      "Informação com Fonte",
+      "Leite Materno Até 6 Meses",
+      "Banco de Leite e UBS"
+     ],
+     "descricoes": [
+      "Dificuldades no começo da amamentação são comuns e, na maioria das vezes, têm solução.",
+      "Sangramento, cólicas e mamas cheias: o que é esperado nos 45 dias depois do parto.",
+      "Conteúdo gratuito da Cruz Vermelha Brasileira, com fontes oficiais do SUS.",
+      "Saiba quando procurar ajuda para você e para o bebê."
+     ]
+    }
+   ]
+  }
+ ],
+ "negativas_campanha": [
+  {
+   "texto": "gata",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "gato",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "cadela",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "cachorra",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "cachorro",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "égua",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "vaca",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "coelha",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "porca",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "cabra",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "pet",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "veterinário",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "homem",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "homens",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "masculina",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "psicológica",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "simpatia",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "sonhar",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "sonho",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "significado",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "aborto",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "abortar",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "abortivo",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "misoprostol",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "cytotec",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "comprar",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "compra",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "preço",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "barato",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "loja",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "shopee",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "mercado livre",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "amazon",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "magazine",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "drogasil",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "drogaria",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "atacado",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "engravidar",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "ovulação",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "período fértil",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "tentante",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "fertilização",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "inseminação",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "novela",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "música",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "filme",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "letra",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "frases",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "mensagem",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "desenho",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "pdf",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "slide",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "resumo",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "tcc",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "artigo científico",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "concurso",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "questões",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "inss",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "salário maternidade",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "auxílio maternidade",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "calcular licença",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "particular",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "plano de saúde",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "unimed",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "hapvida",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "amil",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "perto de mim",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "vaga",
+   "tipo": "PHRASE"
+  },
+  {
+   "texto": "curso",
+   "tipo": "PHRASE"
+  }
+ ],
+ "sitelinks": [
+  {
+   "texto": "Calculadora gestacional",
+   "url": "https://cruzvermelhaitaguai.org/calculadora-gestacional/",
+   "l1": "Semanas, mês e data do parto",
+   "l2": "Grátis e feita no celular"
+  },
+  {
+   "texto": "Sinais de alerta",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/sinais-de-alerta/",
+   "l1": "Quando procurar atendimento",
+   "l2": "Em emergência, ligue 192"
+  },
+  {
+   "texto": "Pré-natal no SUS",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/pre-natal/",
+   "l1": "Consultas, exames e vacinas",
+   "l2": "Gratuito na UBS"
+  },
+  {
+   "texto": "Guia da gravidez",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/",
+   "l1": "Oito matérias com fonte",
+   "l2": "Do positivo ao colo"
+  },
+  {
+   "texto": "Trabalho de parto",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/trabalho-de-parto/",
+   "l1": "Quando ir à maternidade",
+   "l2": "Lista da bolsa"
+  },
+  {
+   "texto": "Direitos da gestante",
+   "url": "https://cruzvermelhaitaguai.org/gravidez/direitos-da-gestante/",
+   "l1": "Acompanhante e doula",
+   "l2": "Estabilidade e licença"
+  }
+ ],
+ "frases_de_destaque": [
+  "Gratuito",
+  "Com base no SUS",
+  "Fontes oficiais",
+  "Calendário por e-mail",
+  "Cruz Vermelha Brasileira",
+  "Sem venda de produtos"
+ ],
+ "snippet": {
+  "cabecalho": "Serviços",
+  "valores": [
+   "Calculadora gestacional",
+   "Calendário do pré-natal",
+   "Guia de sintomas",
+   "Lista da maternidade"
+  ]
+ }
+}
