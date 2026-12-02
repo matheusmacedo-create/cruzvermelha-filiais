@@ -118,7 +118,7 @@
 .gh-topo h1, .gh-topo .eyebrow { color: #fff; }
 .gh-topo h1 { font-size: clamp(2rem, 6.5vw, 3.4rem); }
 .gh-topo p { font-size: 1.12rem; max-width: 640px; }
-.gh-credito { position: relative; z-index: 1; margin: 0; padding: 0 0 10px; font-size: .78rem; }
+.gh-topo .gh-credito { position: relative; z-index: 1; margin: .8rem 0 0; padding: 0 0 4px; font-size: .78rem; }
 .gh-credito a { color: rgba(255, 255, 255, .8); }
 .gh-atalhos { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2rem 0 0; padding: 0; list-style: none; }
 .gh-atalhos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--linha); background: #fff; color: var(--texto); font-weight: 600; text-decoration: none; }

@@ -91,6 +91,10 @@ Como as peças se ligam:
   Saúde do Rio e UNICEF Brasil): só um botão até o toque; depois, o player de `youtube-nocookie.com`.
   Nada é pedido ao YouTube antes disso (conferido no navegador). Cada ID foi confirmado pelo oEmbed do
   YouTube em 02/12/2026.
+- **Fotos**: 13 fotos de licença livre do Wikimedia Commons (Agência Senado, Marinha do Brasil, Prefeitura
+  de Olinda, Governo do Acre e fotógrafos), recortadas em 3:2 e convertidas em WebP, com autor e licença no
+  `fotos.json` e na página `/creditos/`. Não há foto livre da Caderneta nem de gestante sendo vacinada no
+  Brasil: a da vacina é de Jacarta (Indonésia), com a legenda dizendo isso.
 - **Infográfico** (`_trechos/linha-pre-natal.html`): SVG próprio com as datas da Caderneta. Mudou uma
   data do pré-natal, mude aqui também (além de `MARCOS` e `GR_MARCOS`).
 - Todas as páginas do guia têm `"sem_pixel": true` e carregam `gravidez.css`, `guia.css` e `guia.js`.
